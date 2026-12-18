@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-toyota-red: #EB0A1E;
+}
+
+:root {
+  font-family: var(--font-sans);
+}
+
+@layer base {
+  body {
+    @apply bg-gray-50 text-gray-900;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white rounded-xl shadow-sm border border-gray-100 p-4;
+  }
+  
+  .input-field {
+    @apply w-full px-3 py-2 bg-white border border-gray-200 rounded-lg focus:ring-2 focus:ring-toyota-red focus:border-transparent outline-none transition-all;
+  }
+  
+  .btn-primary {
+    @apply bg-toyota-red text-white px-4 py-2 rounded-lg font-medium hover:bg-red-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2;
+  }
+  
+  .btn-secondary {
+    @apply bg-white text-gray-700 border border-gray-200 px-4 py-2 rounded-lg font-medium hover:bg-gray-50 transition-colors flex items-center justify-center gap-2;
+  }
+  .section-title {
+    @apply text-xl font-bold text-gray-900 tracking-tight mb-4;
+  }
+
+  /* Botones de exportar: tamaño y rojo corporativo homogéneos en todas las pestañas */
+  .btn-excel {
+    @apply bg-toyota-red text-white border border-toyota-red px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-red-700 hover:border-red-700 transition-colors flex items-center justify-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer;
+  }
+}
+
+/* Importes que se escriben directamente: sin flechas de subir y bajar */
+.sin-flechas input[type='number']::-webkit-outer-spin-button,
+.sin-flechas input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.sin-flechas input[type='number'] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}

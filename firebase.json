@@ -1,0 +1,28 @@
+{
+  "firestore": [
+    {
+      "database": "baffer-test",
+      "rules": "firestore.rules"
+    },
+    {
+      "database": "baffer-main",
+      "rules": "firestore.rules"
+    },
+    {
+      "database": "(default)",
+      "rules": "firestore.rules"
+    }
+  ],
+  "hosting": {
+    "public": "public",
+    "rewrites": [
+      {
+        "source": "**",
+        "run": {
+          "serviceId": "tasaci-n-inteligente-vo-grupo-bafer",
+          "region": "europe-west2"
+        }
+      }
+    ]
+  }
+}

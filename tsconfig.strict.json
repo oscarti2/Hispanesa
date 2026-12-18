@@ -1,0 +1,25 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "strict": true,
+    "noImplicitAny": true,
+    "noEmit": true
+  },
+  "include": [
+    "src/config/**/*",
+    "src/lib/**/*",
+    "src/utils/**/*",
+    "src/services/appraisalsApi.ts",
+    "src/server/aiClient.ts",
+    "src/server/appraisalsRepository.ts",
+    "src/server/jatoEnrichmentService.ts",
+    "src/server/logger.ts",
+    "src/server/mediaSecurity.ts",
+    "src/server/routes/jatoRoutes.ts",
+    "src/server/routes/monitoringRoutes.ts",
+    "src/server/routes/segurosFinanciacionRoutes.ts",
+    "src/components/LoginView.tsx",
+    "src/components/modals/**/*",
+    "src/components/reports/**/*"
+  ]
+}

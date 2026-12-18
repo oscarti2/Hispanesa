@@ -1,0 +1,240 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with role and contact info",
+      "type": "object",
+      "properties": {
+        "username": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "tasador", "usuario", "empleado", "invitado", "tasador-creador", "vendedor"] },
+        "delegacion": { "type": "string" },
+        "is_invited": { "type": "boolean" }
+      },
+      "required": ["username", "role"]
+    },
+    "Delegacion": {
+      "title": "Delegacion",
+      "description": "Delegation / branch of Bafer",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" }
+      },
+      "required": ["name"]
+    },
+    "Appraisal": {
+      "title": "Appraisal",
+      "description": "Vehicle appraisal document",
+      "type": "object",
+      "properties": {
+        "client_name": { "type": "string" },
+        "client_phone": { "type": "string" },
+        "client_email": { "type": "string" },
+        "vn_delivery_date": { "type": "string" },
+        "plate": { "type": "string" },
+        "brand_model": { "type": "string" },
+        "km": { "type": "integer" },
+        "fuel": { "type": "string" },
+        "reg_date": { "type": "string" },
+        "vin": { "type": "string" },
+        "trim_level": { "type": "string" },
+        "has_iva": { "type": "boolean" },
+        "tested": { "type": "boolean" },
+        "tested_by": { "type": "string" },
+        "bought": { "type": "boolean" },
+        "appraiser_id": { "type": "string" },
+        "checklist": { "type": "object" },
+        "photos": { "type": "array" },
+        "valuation_data": { "type": "object" },
+        "signatures": { "type": "object" },
+        "status": { "type": "string" },
+        "portal_status": { "type": "string" },
+        "estado_venta": { "type": "string" },
+        "is_reserved": { "type": "boolean" },
+        "created_at": { "type": "string", "format": "date-time" },
+        "user_id": { "type": "string" },
+        "car_type": { "type": "string", "enum": ["TASACION", "DEMO", "COMPRA_EXTERNA", "ALD"] }
+      },
+      "required": ["brand_model", "user_id"]
+    },
+    "ValuationFeedback": {
+      "title": "ValuationFeedback",
+      "description": "Feedback on AI recommended pricing",
+      "type": "object",
+      "properties": {
+        "appraisal_id": { "type": "string" },
+        "vehicle_details": { "type": "string" },
+        "ai_recommended_price": { "type": "number" },
+        "feedback_text": { "type": "string" },
+        "is_approved": { "type": "boolean" },
+        "created_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["appraisal_id", "vehicle_details", "ai_recommended_price", "feedback_text", "is_approved"]
+    },
+    "CarfaxReport": {
+      "title": "CarfaxReport",
+      "description": "Cached Carfax vehicle report data",
+      "type": "object",
+      "properties": {
+        "num_events": { "type": "string" },
+        "incidencias": { "type": "string" },
+        "grandes_reparaciones": { "type": "string" },
+        "taras": { "type": "string" },
+        "siniestralidad": { "type": "string" },
+        "dos_titulares": { "type": "boolean" },
+        "summary": { "type": "string" },
+        "pdf_url": { "type": "string" },
+        "plate": { "type": "string" },
+        "vin": { "type": "string" },
+        "updated_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "ReportPreset": {
+      "title": "ReportPreset",
+      "description": "Saved filter presets for ReportsModule",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "filters": { "type": "object" },
+        "excludeFilters": { "type": "object" },
+        "customFilters": { "type": "object" },
+        "visibleColumns": { "type": "array" },
+        "activeFilters": { "type": "array" },
+        "isPublic": { "type": "boolean" },
+        "sharedWith": { "type": "array" },
+        "userId": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "created_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "isPublic", "userId", "createdBy"]
+    },
+    "SentLead": {
+      "title": "SentLead",
+      "description": "Log of sent JSONLeads to Walcu CRM",
+      "type": "object",
+      "properties": {
+        "created_at": { "type": "string" },
+        "status": { "type": "string", "enum": ["sent", "error", "pending"] },
+        "source": { "type": "string", "enum": ["auto", "manual"] },
+        "recipient_email": { "type": "string" },
+        "client_name": { "type": "string" },
+        "client_phone": { "type": "string" },
+        "client_email": { "type": "string" },
+        "brand_model": { "type": "string" },
+        "plate": { "type": "string" }
+      },
+      "required": ["created_at", "status", "source", "recipient_email"]
+    },
+    "MaquetacionExecution": {
+      "title": "MaquetacionExecution",
+      "description": "Log of maquetación execution events (stock photos or single photo AI editing)",
+      "type": "object",
+      "properties": {
+        "appraisal_id": { "type": "string" },
+        "plate": { "type": "string" },
+        "brand_model": { "type": "string" },
+        "user_id": { "type": "string" },
+        "user_name": { "type": "string" },
+        "execution_type": { "type": "string" },
+        "photos_count": { "type": "integer" },
+        "with_plate_replacement": { "type": "boolean" },
+        "year": { "type": "integer" },
+        "month": { "type": "integer" },
+        "created_at": { "type": "string" }
+      },
+      "required": ["created_at"]
+    },
+    "SystemError": {
+      "title": "SystemError",
+      "description": "Structured application error and alerting log record",
+      "type": "object",
+      "properties": {
+        "fingerprint": { "type": "string" },
+        "severity": { "type": "string", "enum": ["critical", "error", "warning"] },
+        "source": { "type": "string", "enum": ["server", "client", "firestore", "cron", "auth"] },
+        "category": { "type": "string" },
+        "message": { "type": "string" },
+        "stack": { "type": "string" },
+        "route": { "type": "string" },
+        "http_status": { "type": "integer" },
+        "duration_ms": { "type": "integer" },
+        "user_id": { "type": "string" },
+        "user_email": { "type": "string" },
+        "user_role": { "type": "string" },
+        "environment": { "type": "string" },
+        "occurrences": { "type": "integer" },
+        "first_seen_at": { "type": "string", "format": "date-time" },
+        "last_seen_at": { "type": "string", "format": "date-time" },
+        "last_alerted_at": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["open", "resolved"] }
+      },
+      "required": ["fingerprint", "severity", "source", "category", "message", "occurrences", "status"]
+    }
+  },
+  "firestore": {
+    "system_errors/{errorId}": {
+      "schema": "SystemError",
+      "description": "Deduplicated system and client error logs for admin monitoring"
+    },
+    "monitoring_config/error_alerting": {
+      "schema": {
+        "title": "ErrorAlertingConfig",
+        "type": "object",
+        "properties": {
+          "enabled": { "type": "boolean" },
+          "email_alerts_enabled": { "type": "boolean" },
+          "alert_emails": { "type": "array", "items": { "type": "string" } },
+          "min_severity": { "type": "string" },
+          "cooldown_minutes": { "type": "integer" },
+          "slow_endpoint_threshold_ms": { "type": "integer" }
+        }
+      },
+      "description": "Admin alerting thresholds and notification emails"
+    },
+    "maquetacion_executions/{executionId}": {
+      "schema": "MaquetacionExecution",
+      "description": "Recorded executions of vehicle maquetación"
+    },
+    "sent_leads/{leadId}": {
+      "schema": "SentLead",
+      "description": "Sent leads history"
+    },
+    "users/{userId}": {
+      "schema": "User",
+      "description": "User records"
+    },
+    "appraisals/{appraisalId}": {
+      "schema": "Appraisal",
+      "description": "Appraisal records"
+    },
+    "carfax_reports/{reportId}": {
+      "schema": "CarfaxReport",
+      "description": "Cached Carfax report records"
+    },
+    "valuation_feedback/{feedbackId}": {
+      "schema": "ValuationFeedback",
+      "description": "Feedback collected from appraisers about AI recommendations"
+    },
+    "delegaciones/{delegacionId}": {
+      "schema": "Delegacion",
+      "description": "Delegation records"
+    },
+    "report_presets/{presetId}": {
+      "schema": "ReportPreset",
+      "description": "Saved report filter presets"
+    },
+    "settings/ald_config": {
+      "schema": {
+        "title": "AldConfig",
+        "type": "object",
+        "properties": {
+          "url": { "type": "string" },
+          "schedules": { "type": "array", "items": { "type": "string" } },
+          "enabled": { "type": "boolean" }
+        }
+      },
+      "description": "Configuration for ALD XML sync"
+    }
+  }
+}

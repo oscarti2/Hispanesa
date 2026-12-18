@@ -1,0 +1,10 @@
+{
+  "name": "Tasación Inteligente VO - Grupo Bafer",
+  "description": "Aplicación profesional para la gestión y tasación de vehículos de ocasión con validación por IA, maquetación inteligente y exportación a CRM.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

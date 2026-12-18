@@ -1,0 +1,650 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function userDocExists() {
+      return exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function getUserRole() {
+      return userDocExists() ? get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('role', null) : null;
+    }
+
+    // Para roles personalizados, el perfil base (nunca 'admin') determina las reglas de BD;
+    // para roles nativos devuelve directamente `role`.
+    function getEffectiveRuleRole() {
+      let data = userDocExists() ? get(/databases/$(database)/documents/users/$(request.auth.uid)).data : {};
+      let rawRole = data.get('role', null);
+      let baseRole = data.get('base_role', null);
+      return rawRole in ['admin', 'tasador', 'tasador-creador', 'empleado', 'vendedor', 'financiero', 'mantenimiento', 'invitado', 'usuario']
+        ? rawRole
+        : (baseRole in ['tasador', 'tasador-creador', 'empleado', 'vendedor', 'financiero', 'mantenimiento', 'usuario'] ? baseRole : rawRole);
+    }
+
+    function isStaff() {
+      return isSignedIn() && (
+        getUserRole() == 'admin' ||
+        getEffectiveRuleRole() == 'tasador' ||
+        getEffectiveRuleRole() == 'tasador-creador' ||
+        request.auth.token.get('email', '') == 'bernisotoraya@gmail.com' ||
+        request.auth.token.get('email', '') == 'admin@bafer.local'
+      );
+    }
+
+    // Roles que trabajan con todos los coches sin ser personal de tasación
+    function leeTodosLosCoches() {
+      return isSignedIn() && (getEffectiveRuleRole() == 'financiero' || getEffectiveRuleRole() == 'mantenimiento' || getEffectiveRuleRole() == 'empleado');
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        getUserRole() == 'admin' ||
+        request.auth.token.get('email', '') == 'bernisotoraya@gmail.com' ||
+        request.auth.token.get('email', '') == 'admin@bafer.local'
+      );
+    }
+
+    // Logística: Súper-Admin o usuario con la casilla «Responsable logístico» (nunca invitados)
+    function esResponsableLogistico() {
+      return isAdmin() || (
+        isSignedIn() && userDocExists() &&
+        getEffectiveRuleRole() != 'invitado' &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('responsable_logistico', false) == true
+      );
+    }
+
+    // Movimiento del coche al confirmar o reabrir una orden de transporte: solo los campos de ubicación,
+    // y la orden (tal como queda tras la misma escritura) tiene que ser de este coche y cuadrar con el destino.
+    function esMovimientoDeLogistica(vehicleId) {
+      let mov = request.resource.data.get('ultimo_movimiento', {});
+      let orden = getAfter(/databases/$(database)/documents/ordenes_transporte/$(mov.get('orden_id', '-')));
+      return usaLogistica() &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'ubicacion', 'location', 'ultimo_movimiento', 'vehicle_history', 'manually_modified_fields', 'km'
+        ]) &&
+        orden.data.vehiculo_id == vehicleId &&
+        (
+          (mov.get('tipo', '') == 'recepcion' && orden.data.estado == 'recibido' &&
+            orden.data.cerrado_por_uid == request.auth.uid &&
+            request.resource.data.ubicacion == orden.data.ubicacion_destino &&
+            request.resource.data.get('km', null) == orden.data.recepcion_coche.km) ||
+          (mov.get('tipo', '') == 'reapertura' && orden.data.estado == 'asignado' &&
+            request.resource.data.get('km', null) == resource.data.get('km', null) &&
+            orden.data.get('reabierto_por_uid', '') == request.auth.uid &&
+            resource.data.get('ubicacion', null) == orden.data.ubicacion_destino)
+        );
+    }
+
+    // Estado del coche al recibirlo en una orden de transporte (ver validarCocheRecibido)
+    function esCocheRecibido(r) {
+      return r is map &&
+        r.keys().hasOnly(['km', 'km_foto', 'llaves', 'llaves_foto', 'libros', 'libros_foto']) &&
+        r.km is int && r.km > 0 &&
+        r.llaves in ['2 Llaves', '1 Llave'] &&
+        r.libros in ['ok', 'ko'] &&
+        esFotoOpcional(r.km_foto) && esFotoOpcional(r.llaves_foto) && esFotoOpcional(r.libros_foto);
+    }
+
+    // Por ahora las fotos de la recepción de Logística son opcionales ('' si no se ponen).
+    // Para exigirlas, quitar «f == '' ||» (y FOTOS_RECEPCION_OBLIGATORIAS en src/lib/logistica.ts).
+    function esFotoOpcional(f) {
+      // Dirección web completa o de la propia aplicación (/api/gemini/view-image?path=…, /assets/uploads/…)
+      return f is string && (f == '' || (f.matches('(https?://|/[^/]).+') && f.size() <= 2000));
+    }
+
+    function usaLogistica() {
+      return isSignedIn() && userDocExists() && getEffectiveRuleRole() != null && getEffectiveRuleRole() != 'invitado';
+    }
+
+    function isSensitiveSetting(settingId) {
+      return settingId in ['admin_fallback', 'renting_config', 'walcu_integration', 'ald_config'];
+    }
+
+    // Default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Never allow client access to legacy plaintext credentials collection
+    match /auth_credentials/{docId} {
+      allow read, write: if false;
+    }
+
+    // Users Collection: block privilege escalation on self-update and restrict create/delete to admins
+    match /users/{userId} {
+      allow read: if isSignedIn();
+      allow create: if isAdmin();
+      allow update: if isAdmin() || (
+        isOwner(userId) &&
+        !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+          'role',
+          'base_role',
+          'isAdmin',
+          'ver_datos_financieros',
+          'responsable_logistico',
+          'deleted',
+          'is_invited',
+          'expires_at',
+          'expires_in_days',
+          'invitation_status'
+        ])
+      );
+      allow delete: if isAdmin();
+    }
+
+    // Appraisals Collection (appraisals / vehicles / renting)
+    match /appraisals/{appraisalId} {
+      allow read: if isSignedIn() && (
+        isStaff() ||
+        leeTodosLosCoches() ||
+        resource.data.userId == request.auth.uid ||
+        resource.data.user_id == request.auth.uid ||
+        resource.data.source == 'renting_gmail'
+      );
+      allow create: if isSignedIn() && (
+        isStaff() || (
+          request.resource.data.get('user_id', request.resource.data.get('userId', '')) == request.auth.uid &&
+          (!('valuation_data' in request.resource.data) || request.resource.data.valuation_data == null) &&
+          (getEffectiveRuleRole() != 'invitado' || (
+            request.resource.data.get('status', 'pendiente_tasar') != 'comprado' &&
+            request.resource.data.get('bought', false) == false
+          ))
+        )
+      );
+      allow update: if isSignedIn() && (
+        isStaff() ||
+        getEffectiveRuleRole() == 'mantenimiento' || (
+          (resource.data.userId == request.auth.uid || resource.data.user_id == request.auth.uid) &&
+          !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+            'user_id',
+            'userId',
+            'valuation_data',
+            'final_offer',
+            'precio_compra_entrada',
+            'carfax_data'
+          ])
+        )
+      );
+      allow delete: if isStaff() || (
+        isSignedIn() &&
+        getEffectiveRuleRole() != 'invitado' && (
+          resource.data.userId == request.auth.uid ||
+          resource.data.user_id == request.auth.uid
+        )
+      );
+    }
+
+    // ===============================================================
+    // Assumed Data Model — Vehicles Collection (`vehicles/{vehicleId}`)
+    // ===============================================================
+    // Collection: vehicles
+    // Document ID: auto-generated or linked stock/ALD ID
+    // Purpose: Commercial Stock, Compras, Demos, Vendidos, and Ayvens/ALD vehicles
+    //          (contains financial fields: precio_compra_entrada, precio_coste_final,
+    //           margen, valor_tasacion, etc.; non-staff without global read must use
+    //           server APIs `/api/appraisals` & `/api/vehicles` which strip financial data).
+    // Validated key fields (create & update):
+    //   - entity_type: string (optional, 'vehiculo' when present)
+    //   - car_type: string (optional, 'COMPRA' | 'DEMO' | 'COMPRA_EXTERNA' | 'ALD')
+    //   - source: string (optional, must not be 'renting_gmail')
+    //   - plate: string (optional, <= 32 chars)
+    //   - vin: string (optional, <= 64 chars)
+    //   - brand_model: string (optional, <= 200 chars)
+    //   - km: number (optional, 0..5000000)
+    //   - status / estado_venta / portal_status: string (optional, <= 64 chars)
+    //   - user_id / userId / source_appraisal_id: string (optional, <= 128 chars; immutable for non-staff)
+    //   - argumento / argumento_marca: string (optional, <= 10000 chars)
+    //   - photos / damage_photos: list (optional, <= 100 items)
+    //   - exposition_photos / maquetadas: list (optional, <= 150 items)
+    //   - manually_modified_fields: list (optional, <= 200 items)
+    // ===============================================================
+
+    function isValidOptionalString(data, field, maxLen) {
+      return !(field in data) || data[field] == null || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isValidOptionalList(data, field, maxSize) {
+      return !(field in data) || data[field] == null || (data[field] is list && data[field].size() <= maxSize);
+    }
+
+    function isSelfOwnedVehicleCreate(data) {
+      let hasOwner = ('user_id' in data) || ('userId' in data);
+      let userIdOk = !('userId' in data) || data.userId == request.auth.uid;
+      let user_idOk = !('user_id' in data) || data.user_id == request.auth.uid;
+      return hasOwner && userIdOk && user_idOk;
+    }
+
+    // Domain Validator for `vehicles` (enforced on both create and update)
+    function isValidVehicleWrite(data) {
+      return (!('entity_type' in data) || data.entity_type == 'vehiculo') &&
+        (!('car_type' in data) || data.car_type == null || data.car_type in ['COMPRA', 'DEMO', 'COMPRA_EXTERNA', 'ALD']) &&
+        (!('source' in data) || data.source != 'renting_gmail') &&
+        isValidOptionalString(data, 'plate', 32) &&
+        isValidOptionalString(data, 'vin', 64) &&
+        isValidOptionalString(data, 'brand_model', 200) &&
+        isValidOptionalString(data, 'status', 64) &&
+        isValidOptionalString(data, 'estado_venta', 64) &&
+        isValidOptionalString(data, 'portal_status', 64) &&
+        isValidOptionalString(data, 'source_appraisal_id', 128) &&
+        isValidOptionalString(data, 'user_id', 128) &&
+        isValidOptionalString(data, 'userId', 128) &&
+        isValidOptionalString(data, 'argumento', 10000) &&
+        isValidOptionalString(data, 'argumento_marca', 10000) &&
+        isValidOptionalList(data, 'photos', 100) &&
+        isValidOptionalList(data, 'exposition_photos', 150) &&
+        isValidOptionalList(data, 'maquetadas', 150) &&
+        isValidOptionalList(data, 'damage_photos', 100) &&
+        isValidOptionalList(data, 'manually_modified_fields', 200) &&
+        (!('km' in data) || data.km == null || (data.km is number && data.km >= 0 && data.km <= 5000000));
+    }
+
+    // Vehicles Collection (Stock, Compras, Demos, Vendidos, Ayvens/ALD)
+    match /vehicles/{vehicleId} {
+      allow read: if isSignedIn() && (
+        isStaff() ||
+        leeTodosLosCoches() ||
+        resource.data.userId == request.auth.uid ||
+        resource.data.user_id == request.auth.uid
+      );
+      allow create: if isSignedIn() && isValidVehicleWrite(request.resource.data) && (
+        isStaff() || (
+          (getEffectiveRuleRole() == 'empleado' || getEffectiveRuleRole() == 'vendedor') &&
+          isSelfOwnedVehicleCreate(request.resource.data) &&
+          request.resource.data.get('car_type', '') in ['COMPRA', 'COMPRA_EXTERNA', 'DEMO'] &&
+          (!('valuation_data' in request.resource.data) || request.resource.data.valuation_data == null) &&
+          (!('final_offer' in request.resource.data) || request.resource.data.final_offer == null) &&
+          (!('source_appraisal_id' in request.resource.data) || request.resource.data.source_appraisal_id == null || request.resource.data.source_appraisal_id == '')
+        )
+      );
+      allow update: if isSignedIn() && isValidVehicleWrite(request.resource.data) && (
+        isStaff() ||
+        getEffectiveRuleRole() == 'mantenimiento' ||
+        // Solo se evalúa (con su lectura) si la escritura toca el último movimiento de Logística
+        (request.resource.data.diff(resource.data).affectedKeys().hasAny(['ultimo_movimiento']) && esMovimientoDeLogistica(vehicleId)) || (
+          getEffectiveRuleRole() != 'invitado' &&
+          (resource.data.userId == request.auth.uid || resource.data.user_id == request.auth.uid) &&
+          !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+            'user_id',
+            'userId',
+            'valuation_data',
+            'final_offer',
+            'precio_compra_entrada',
+            'precio_coste_final',
+            'margen',
+            'carfax_data',
+            'source_appraisal_id',
+            'valor_tasacion',
+            'created_at'
+          ])
+        )
+      );
+      allow delete: if isStaff();
+    }
+
+    // Valuation Feedback Collection
+    match /valuation_feedback/{feedbackId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn();
+      allow update, delete: if isStaff();
+    }
+
+    // Settings Collection: sensitive secrets restricted to admins; admin_fallback permanently blocked
+    match /settings/{settingId} {
+      allow read: if settingId != 'admin_fallback' && (
+        isAdmin() || (isSignedIn() && !isSensitiveSetting(settingId))
+      );
+      allow write: if settingId != 'admin_fallback' && (
+        isAdmin() || (isStaff() && !isSensitiveSetting(settingId) && settingId != 'role_permissions' && settingId != 'appraisal_alerts')
+      );
+    }
+
+    // Delegaciones and other Catalog Collections
+    match /delegaciones/{itemId} { allow read: if isSignedIn(); allow write: if isStaff(); }
+    match /sociedades/{itemId} { allow read: if isSignedIn(); allow write: if isStaff(); }
+    match /origenes/{itemId} { allow read: if isSignedIn(); allow write: if isStaff(); }
+    match /estados_coche/{itemId} { allow read: if isSignedIn(); allow write: if isStaff(); }
+    match /ubicaciones/{itemId} { allow read: if isSignedIn(); allow write: if isStaff(); }
+    match /estados_venta/{itemId} { allow read: if isSignedIn(); allow write: if isStaff(); }
+    match /tipo_entrada/{itemId} { allow read: if isSignedIn(); allow write: if isStaff(); }
+    match /tipos_venta/{itemId} { allow read: if isSignedIn(); allow write: if isStaff(); }
+    match /productos_adicionales_venta/{itemId} { allow read: if isSignedIn(); allow write: if isStaff(); }
+    match /entidades_financieras/{itemId} { allow read: if isSignedIn(); allow write: if isStaff(); }
+    match /nombres_poliza_financiacion/{itemId} { allow read: if isSignedIn(); allow write: if isStaff(); }
+    match /estados_portales/{itemId} { allow read: if isSignedIn(); allow write: if isStaff(); }
+    match /reglas_vencimiento/{itemId} { allow read: if isSignedIn(); allow write: if isStaff(); }
+    match /tipos_iva/{itemId} { allow read: if isSignedIn(); allow write: if isStaff(); }
+    match /tipos_vo/{itemId} { allow read: if isSignedIn(); allow write: if isStaff(); }
+    match /combustibles/{itemId} { allow read: if isSignedIn(); allow write: if isStaff(); }
+    match /cambios/{itemId} { allow read: if isSignedIn(); allow write: if isStaff(); }
+    match /carrocerias/{itemId} { allow read: if isSignedIn(); allow write: if isStaff(); }
+    match /etiquetas/{itemId} { allow read: if isSignedIn(); allow write: if isStaff(); }
+    match /companias_seguro/{itemId} { allow read: if isSignedIn(); allow write: if isStaff(); }
+
+    // Seguros: la app accede solo a través del servidor (/api/seguros), que aplica los
+    // permisos Ver/Gestionar Seguros. Aquí solo hace falta dejar pasar al servidor
+    // cuando trabaja en modo de respaldo (admin@bafer.local).
+    // Seguros: acceso para admin y financiero (o personal autorizado)
+    match /polizas/{polizaId} { allow read, write: if isAdmin() || getEffectiveRuleRole() == 'financiero'; }
+    match /asignaciones_poliza/{asignacionId} { allow read, write: if isAdmin() || getEffectiveRuleRole() == 'financiero'; }
+    // Pólizas de financiación: acceso para admin y financiero
+    match /polizas_financiacion/{polizaId} { allow read, write: if isAdmin() || getEffectiveRuleRole() == 'financiero'; }
+    // Ofertas de renting (coches de otra empresa que publicamos): lectura para staff, vendedor, empleado, mantenimiento y financiero; escritura para staff
+    match /renting_ofertas/{ofertaId} {
+      allow read: if isSignedIn() && (isStaff() || getEffectiveRuleRole() == 'vendedor' || getEffectiveRuleRole() == 'empleado' || getEffectiveRuleRole() == 'mantenimiento' || getEffectiveRuleRole() == 'financiero');
+      allow write: if isStaff();
+    }
+
+    function isValidSystemErrorCreate(data) {
+      return data.keys().hasAll([
+        'fingerprint',
+        'severity',
+        'source',
+        'category',
+        'message',
+        'environment',
+        'occurrences',
+        'first_seen_at',
+        'last_seen_at',
+        'status'
+      ]) &&
+      data.keys().hasOnly([
+        'fingerprint',
+        'severity',
+        'source',
+        'category',
+        'message',
+        'stack',
+        'route',
+        'http_status',
+        'duration_ms',
+        'user_id',
+        'user_email',
+        'user_role',
+        'environment',
+        'context',
+        'occurrences',
+        'first_seen_at',
+        'last_seen_at',
+        'last_alerted_at',
+        'alert_count',
+        'status'
+      ]) &&
+      data.fingerprint is string && data.fingerprint.size() > 0 && data.fingerprint.size() <= 64 &&
+      data.severity in ['critical', 'error', 'warning'] &&
+      data.source in ['server', 'client', 'firestore', 'cron', 'auth'] &&
+      data.category is string && data.category.size() > 0 && data.category.size() <= 100 &&
+      data.message is string && data.message.size() > 0 && data.message.size() <= 2000 &&
+      data.environment is string && data.environment.size() > 0 && data.environment.size() <= 100 &&
+      data.occurrences is int && data.occurrences == 1 &&
+      data.status == 'open' &&
+      data.first_seen_at is string && data.first_seen_at.size() <= 64 &&
+      data.last_seen_at is string && data.last_seen_at.size() <= 64 &&
+      (!('stack' in data) || (data.stack is string && data.stack.size() <= 5000)) &&
+      (!('route' in data) || (data.route is string && data.route.size() <= 500)) &&
+      (!('http_status' in data) || (data.http_status is int && data.http_status >= 100 && data.http_status <= 599)) &&
+      (!('duration_ms' in data) || (data.duration_ms is number && data.duration_ms >= 0)) &&
+      (!('user_id' in data) || (data.user_id is string && data.user_id.size() <= 128 && (data.user_id == request.auth.uid || isAdmin()))) &&
+      (!('user_email' in data) || (data.user_email is string && data.user_email.size() <= 200)) &&
+      (!('user_role' in data) || (data.user_role is string && data.user_role.size() <= 64)) &&
+      (!('alert_count' in data) || (data.alert_count is int && data.alert_count >= 0 && data.alert_count <= 1)) &&
+      (!('last_alerted_at' in data) || (data.last_alerted_at is string && data.last_alerted_at.size() <= 64)) &&
+      (!('context' in data) || (data.context is map && data.context.keys().size() <= 30));
+    }
+
+    // Monitorización de errores y alertas: creación autenticada validada; lectura/gestión solo admins
+    match /system_errors/{errorId} {
+      allow read, update, delete: if isAdmin();
+      allow create: if isSignedIn() && (isAdmin() || isValidSystemErrorCreate(request.resource.data));
+    }
+    match /monitoring_config/{configId} { allow read, write: if isAdmin(); }
+
+    // Carfax Reports Collection: restricted to roles with CARFAX access
+    match /carfax_reports/{reportId} {
+      allow read, write: if isSignedIn() && (
+        isStaff() ||
+        getEffectiveRuleRole() == 'vendedor' ||
+        getEffectiveRuleRole() == 'empleado'
+      );
+    }
+
+    // Report Presets Collection
+    match /report_presets/{presetId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn();
+      allow update, delete: if isSignedIn() && (
+        resource.data.userId == request.auth.uid ||
+        isStaff()
+      );
+    }
+
+    // Sent Leads Collection (Walcu JSONLead Tracking): CRM read restricted to staff & empleado
+    match /sent_leads/{leadId} {
+      allow read: if isSignedIn() && (isStaff() || getEffectiveRuleRole() == 'empleado');
+      allow create: if isSignedIn() && getEffectiveRuleRole() != 'invitado';
+      allow update, delete: if isStaff();
+    }
+
+    // Logística: transportistas. Los gestiona el responsable logístico (la app lo hace vía /api/logistica).
+    match /transportistas/{transportistaId} {
+      allow read: if usaLogistica();
+      allow create: if esResponsableLogistico() &&
+        request.resource.data.keys().hasOnly(['nombre', 'activo', 'creado_en', 'creado_por_uid']) &&
+        request.resource.data.nombre is string && request.resource.data.nombre.size() > 0 && request.resource.data.nombre.size() <= 80 &&
+        request.resource.data.activo is bool &&
+        request.resource.data.creado_por_uid == request.auth.uid;
+      allow update: if esResponsableLogistico() &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nombre', 'activo', 'actualizado_en', 'actualizado_por_uid']) &&
+        request.resource.data.nombre is string && request.resource.data.nombre.size() > 0 && request.resource.data.nombre.size() <= 80 &&
+        request.resource.data.activo is bool;
+      allow delete: if false;
+    }
+
+    // Logística: órdenes de transporte. La app escribe vía /api/logistica; estas reglas cubren
+    // el respaldo con el token del usuario. Alta: solo propia y en estado «solicitado».
+    match /ordenes_transporte/{ordenId} {
+      allow read: if usaLogistica();
+      allow create: if usaLogistica() &&
+        request.resource.data.keys().hasOnly([
+          'vehiculo_id', 'matricula', 'marca', 'modelo', 'color', 'sociedad',
+          'ubicacion_origen', 'ubicacion_destino', 'motivo', 'fecha_limite',
+          'estado', 'solicitante_uid', 'solicitante_nombre', 'fecha_solicitud'
+        ]) &&
+        request.resource.data.estado == 'solicitado' &&
+        request.resource.data.solicitante_uid == request.auth.uid &&
+        request.resource.data.motivo in ['venta', 'ensenar', 'preparar', 'reubicar'] &&
+        request.resource.data.vehiculo_id is string && request.resource.data.vehiculo_id.size() > 0 &&
+        request.resource.data.ubicacion_destino is string && request.resource.data.ubicacion_destino.size() > 0 &&
+        request.resource.data.ubicacion_destino != request.resource.data.ubicacion_origen &&
+        request.resource.data.fecha_limite is timestamp &&
+        request.resource.data.fecha_solicitud is timestamp;
+      // Editar motivo, destino y fecha límite (sin cambiar el estado): el solicitante mientras está
+      // «solicitado», o el responsable logístico mientras esté pendiente.
+      allow update: if usaLogistica() &&
+        request.resource.data.estado == resource.data.estado &&
+        (
+          (resource.data.estado == 'solicitado' && resource.data.solicitante_uid == request.auth.uid) ||
+          (resource.data.estado in ['solicitado', 'asignado'] && esResponsableLogistico())
+        ) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'motivo', 'ubicacion_destino', 'fecha_limite', 'actualizado_en', 'actualizado_por_uid'
+        ]) &&
+        request.resource.data.motivo in ['venta', 'ensenar', 'preparar', 'reubicar'] &&
+        request.resource.data.ubicacion_destino is string && request.resource.data.ubicacion_destino.size() > 0 &&
+        request.resource.data.ubicacion_destino != resource.data.ubicacion_origen &&
+        request.resource.data.fecha_limite is timestamp;
+      // Asignar a un viaje (o cambiar de viaje): solo responsable logístico o Súper-Admin, con la orden
+      // pendiente. El viaje tiene que existir (o crearse en la misma escritura) y la orden toma su
+      // transportista y su día.
+      allow update: if esResponsableLogistico() &&
+        resource.data.estado in ['solicitado', 'asignado'] &&
+        request.resource.data.estado == 'asignado' &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'estado', 'transportista_id', 'transportista_nombre', 'dia_transporte',
+          'viaje_id', 'viaje_numero',
+          'asignado_por_uid', 'asignado_por_nombre', 'fecha_asignacion'
+        ]) &&
+        request.resource.data.viaje_id is string &&
+        getAfter(/databases/$(database)/documents/viajes/$(request.resource.data.viaje_id)).data.transportista_id == request.resource.data.transportista_id &&
+        getAfter(/databases/$(database)/documents/viajes/$(request.resource.data.viaje_id)).data.fecha == request.resource.data.dia_transporte &&
+        getAfter(/databases/$(database)/documents/viajes/$(request.resource.data.viaje_id)).data.numero == request.resource.data.viaje_numero &&
+        request.resource.data.asignado_por_uid == request.auth.uid;
+      // Cambio de fecha o transportista de su viaje: solo esos campos y cuadrando con el viaje.
+      allow update: if esResponsableLogistico() &&
+        resource.data.estado == 'asignado' &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['transportista_id', 'transportista_nombre', 'dia_transporte']) &&
+        getAfter(/databases/$(database)/documents/viajes/$(resource.data.viaje_id)).data.transportista_id == request.resource.data.transportista_id &&
+        getAfter(/databases/$(database)/documents/viajes/$(resource.data.viaje_id)).data.fecha == request.resource.data.dia_transporte;
+      // Cancelar: «solicitado» → el solicitante o el responsable; «asignado» → solo el responsable.
+      allow update: if usaLogistica() &&
+        (
+          (resource.data.estado == 'solicitado' && (resource.data.solicitante_uid == request.auth.uid || esResponsableLogistico())) ||
+          (resource.data.estado == 'asignado' && esResponsableLogistico())
+        ) &&
+        request.resource.data.estado == 'cancelado' &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'estado', 'cancelado_por_uid', 'cancelado_por_nombre', 'fecha_cancelacion', 'motivo_cancelacion'
+        ]) &&
+        request.resource.data.cancelado_por_uid == request.auth.uid &&
+        request.resource.data.motivo_cancelacion is string && request.resource.data.motivo_cancelacion.size() > 0;
+      // Confirmar recepción: cualquier usuario de Logística, con la orden asignada (ver puedeCerrarOrden),
+      // a partir del día de transporte (guardado a las 12:00 UTC; el día en España empieza 13-14 h antes)
+      // y con el estado del coche (km, llaves y libros con sus fotos).
+      // El coche se mueve en la misma escritura (ver la regla de vehicles).
+      allow update: if usaLogistica() &&
+        resource.data.estado == 'asignado' &&
+        resource.data.get('transportista_id', '') != '' &&
+        resource.data.dia_transporte is timestamp &&
+        request.time >= resource.data.dia_transporte - duration.value(14, 'h') &&
+        request.resource.data.estado == 'recibido' &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'estado', 'fecha_recepcion', 'cerrado_por_uid', 'cerrado_por_nombre', 'fecha_cierre',
+          'receptor_uid', 'receptor_nombre', 'observaciones_recepcion', 'ubicacion_coche_antes', 'recepcion_coche'
+        ]) &&
+        esCocheRecibido(request.resource.data.recepcion_coche) &&
+        request.resource.data.cerrado_por_uid == request.auth.uid &&
+        request.resource.data.fecha_recepcion is timestamp &&
+        request.resource.data.fecha_recepcion <= request.time + duration.value(5, 'm') &&
+        request.resource.data.receptor_nombre is string && request.resource.data.receptor_nombre.size() > 0;
+      // Reabrir: solo el responsable logístico o un Súper-Admin, con motivo.
+      allow update: if esResponsableLogistico() &&
+        resource.data.estado == 'recibido' &&
+        request.resource.data.estado == 'asignado' &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'estado', 'fecha_recepcion', 'cerrado_por_uid', 'cerrado_por_nombre', 'fecha_cierre',
+          'receptor_uid', 'receptor_nombre', 'observaciones_recepcion', 'ubicacion_coche_antes', 'recepcion_coche',
+          'reabierto_por_uid', 'reabierto_por_nombre', 'fecha_reapertura', 'motivo_reapertura'
+        ]) &&
+        request.resource.data.reabierto_por_uid == request.auth.uid &&
+        request.resource.data.motivo_reapertura is string && request.resource.data.motivo_reapertura.size() > 0;
+      allow delete: if false;
+    }
+
+    // Logística: viajes. Los crea y cambia el responsable logístico (la app lo hace vía /api/logistica).
+    // No se borran: si se cancela su última orden, se anulan.
+    match /viajes/{viajeId} {
+      allow read: if usaLogistica();
+      allow create: if esResponsableLogistico() &&
+        request.resource.data.keys().hasOnly([
+          'numero', 'origen', 'destino', 'fecha', 'transportista_id', 'transportista_nombre', 'capacidad',
+          'anulado', 'creado_por_uid', 'creado_por_nombre', 'creado_en', 'tramo', 'pareja_id'
+        ]) &&
+        // Ida y vuelta: dos tramos con el mismo número y la letra del tramo (V-AAAA-NNNN-I / -V)
+        request.resource.data.numero is string && request.resource.data.numero.matches('V-[0-9]{4}-[0-9]{4,}(-[IV])?') &&
+        (!('tramo' in request.resource.data) || request.resource.data.tramo in ['ida', 'vuelta']) &&
+        (!('pareja_id' in request.resource.data) || request.resource.data.pareja_id is string) &&
+        request.resource.data.origen is string && request.resource.data.origen.size() > 0 &&
+        request.resource.data.destino is string && request.resource.data.destino.size() > 0 &&
+        request.resource.data.origen != request.resource.data.destino &&
+        request.resource.data.fecha is timestamp &&
+        exists(/databases/$(database)/documents/transportistas/$(request.resource.data.transportista_id)) &&
+        (request.resource.data.capacidad == null || (request.resource.data.capacidad is int && request.resource.data.capacidad > 0)) &&
+        request.resource.data.anulado == false &&
+        request.resource.data.creado_por_uid == request.auth.uid;
+      allow update: if esResponsableLogistico() &&
+        resource.data.anulado == false &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'origen', 'destino', 'fecha', 'transportista_id', 'transportista_nombre', 'capacidad',
+          'actualizado_en', 'actualizado_por_uid',
+          'anulado', 'anulado_por_uid', 'anulado_por_nombre', 'fecha_anulacion'
+        ]) &&
+        request.resource.data.origen != request.resource.data.destino &&
+        request.resource.data.fecha is timestamp &&
+        exists(/databases/$(database)/documents/transportistas/$(request.resource.data.transportista_id)) &&
+        (request.resource.data.capacidad == null || (request.resource.data.capacidad is int && request.resource.data.capacidad > 0));
+      allow delete: if false;
+    }
+
+    // Contador de números de viaje por año (viajes-AAAA): solo sube de uno en uno.
+    match /contadores/{contadorId} {
+      allow read: if esResponsableLogistico();
+      allow create: if esResponsableLogistico() && contadorId.matches('viajes-[0-9]{4}') &&
+        request.resource.data.keys().hasOnly(['ultimo', 'actualizado_en']) &&
+        request.resource.data.ultimo == 1;
+      allow update: if esResponsableLogistico() && contadorId.matches('viajes-[0-9]{4}') &&
+        request.resource.data.keys().hasOnly(['ultimo', 'actualizado_en']) &&
+        request.resource.data.ultimo == resource.data.ultimo + 1;
+      allow delete: if false;
+    }
+
+    // Historial de las órdenes: solo se añade, nunca se cambia ni se borra.
+    match /ordenes_transporte_historial/{entradaId} {
+      allow read: if usaLogistica();
+      allow create: if usaLogistica() &&
+        request.resource.data.keys().hasOnly(['orden_id', 'uid', 'nombre', 'fecha', 'accion', 'cambios']) &&
+        request.resource.data.uid == request.auth.uid &&
+        request.resource.data.fecha is timestamp;
+      allow update, delete: if false;
+    }
+
+    // Comentarios de entrega: solo se añaden, con el propio usuario y con la orden asignada.
+    match /ordenes_transporte_comentarios/{comentarioId} {
+      allow read: if usaLogistica();
+      allow create: if usaLogistica() &&
+        request.resource.data.keys().hasOnly([
+          'orden_id', 'uid', 'nombre', 'fecha', 'texto',
+          'documentacion', 'llaves', 'llaves_num', 'ficha_tecnica', 'otros'
+        ]) &&
+        request.resource.data.uid == request.auth.uid &&
+        request.resource.data.fecha is timestamp &&
+        request.resource.data.texto is string && request.resource.data.texto.size() <= 1000 &&
+        request.resource.data.orden_id is string &&
+        get(/databases/$(database)/documents/ordenes_transporte/$(request.resource.data.orden_id)).data.estado == 'asignado';
+      allow update, delete: if false;
+    }
+
+    // Notificaciones dentro de la aplicación: cada usuario lee solo las suyas y solo puede marcarlas como leídas.
+    // Las crea el servidor; si el servidor trabaja con el token del usuario, solo avisos de Logística sobre
+    // una orden que existe, nunca a uno mismo.
+    match /notificaciones/{notificacionId} {
+      allow read: if isSignedIn() && resource.data.destinatario_uid == request.auth.uid;
+      allow update: if isSignedIn() && resource.data.destinatario_uid == request.auth.uid &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['leida', 'fecha_lectura']) &&
+        request.resource.data.leida == true;
+      allow create: if usaLogistica() &&
+        request.resource.data.keys().hasOnly([
+          'destinatario_uid', 'remitente_uid', 'remitente_nombre', 'tipo', 'titulo', 'mensaje',
+          'orden_id', 'matricula', 'fecha', 'leida', 'canales'
+        ]) &&
+        request.resource.data.remitente_uid == request.auth.uid &&
+        request.resource.data.destinatario_uid != request.auth.uid &&
+        request.resource.data.tipo in ['orden_creada', 'orden_asignada', 'orden_recibida', 'viaje_cambiado'] &&
+        request.resource.data.leida == false &&
+        exists(/databases/$(database)/documents/ordenes_transporte/$(request.resource.data.orden_id));
+      allow delete: if false;
+    }
+
+    // Maquetacion Executions Collection: block invitados
+    match /maquetacion_executions/{executionId} {
+      allow read, create: if isSignedIn() && getEffectiveRuleRole() != 'invitado';
+      allow update, delete: if isStaff();
+    }
+  }
+}
