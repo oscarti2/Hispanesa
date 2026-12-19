@@ -71,7 +71,11 @@ $envVars = @(
   'CORREO_DESACTIVADO=true',
   "APP_URL=$URL_APP",
   "PUBLIC_APP_URL=$URL_APP",
-  "GOOGLE_CLOUD_PROJECT=$PROYECTO"
+  "GOOGLE_CLOUD_PROJECT=$PROYECTO",
+  # Gemini por Vertex AI (como produccion): se cobra en la facturacion del proyecto,
+  # con la cuenta de servicio del servidor. La clave GEMINI_API_KEY queda de reserva.
+  "VERTEX_PROJECT_ID=$PROYECTO",
+  'VERTEX_LOCATION=global'
 )
 if (-not $CpuSiempreActiva) { $envVars += 'DISABLE_BACKGROUND_CRONS=true' }
 $envVars = $envVars -join ','
