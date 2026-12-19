@@ -19,7 +19,9 @@ param(
   [bool]$CpuSiempreActiva = $false
 )
 
-$ErrorActionPreference = 'Stop'
+# 'Continue': gcloud escribe avisos por stderr y PowerShell 5.1 los trataria como errores.
+# Cada paso comprueba su resultado y se detiene con Fallo si algo va mal.
+$ErrorActionPreference = 'Continue'
 
 $PROYECTO   = 'hispanesa'
 $REGION     = 'europe-west1'

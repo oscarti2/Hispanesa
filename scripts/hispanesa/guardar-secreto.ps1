@@ -6,7 +6,8 @@
 
 param([Parameter(Mandatory = $true)][string]$Nombre)
 
-$ErrorActionPreference = 'Stop'
+# 'Continue': gcloud escribe avisos por stderr y PowerShell 5.1 los trataria como errores.
+$ErrorActionPreference = 'Continue'
 $PROYECTO = 'hispanesa'
 
 if (-not $env:CLOUDSDK_CONFIG -or $env:CLOUDSDK_CONFIG -notlike '*hispanesa-config*') {
@@ -26,11 +27,12 @@ try {
   [IO.File]::WriteAllText($temporal, $valor, (New-Object Text.UTF8Encoding $false))
   $valor = $null
 
-  $existe = @(gcloud secrets list --project $PROYECTO --filter "name~^$Nombre$" --format 'value(name)' 2>$null) -contains $Nombre
+  gcloud secrets describe $Nombre --project $PROYECTO --format 'value(name)' *> $null
+  $existe = ($LASTEXITCODE -eq 0)
   if (-not $existe) {
-    gcloud secrets create $Nombre --project $PROYECTO --replication-policy automatic --data-file $temporal --quiet | Out-Null
+    gcloud secrets create $Nombre --project $PROYECTO --replication-policy automatic --data-file $temporal --quiet *> $null
   } else {
-    gcloud secrets versions add $Nombre --project $PROYECTO --data-file $temporal --quiet | Out-Null
+    gcloud secrets versions add $Nombre --project $PROYECTO --data-file $temporal --quiet *> $null
   }
   if ($LASTEXITCODE -ne 0) { Write-Host 'No se pudo guardar el secreto.' -ForegroundColor Red; exit 1 }
   Write-Host "Guardado: $Nombre (proyecto $PROYECTO). El valor no se ha mostrado." -ForegroundColor Green
