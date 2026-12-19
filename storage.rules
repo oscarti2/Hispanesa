@@ -1,0 +1,10 @@
+rules_version = '2';
+// Hispanesa: el navegador nunca accede directamente a Storage.
+// Las fotos se suben y se sirven a través del servidor (Admin SDK).
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

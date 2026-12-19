@@ -8,7 +8,7 @@ describe('Renting Upload Unit & Integration Test', () => {
     expect(fs.existsSync(configPath)).toBe(true);
 
     const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
-    expect(config.projectId).toBe('ai-studio-applet-webapp-cdd3a');
+    expect(config.projectId).toBe('hispanesa');
   });
 
   it('should parse CSV rows correctly into Renting vehicle objects', () => {

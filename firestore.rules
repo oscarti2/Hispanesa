@@ -33,9 +33,7 @@ service cloud.firestore {
       return isSignedIn() && (
         getUserRole() == 'admin' ||
         getEffectiveRuleRole() == 'tasador' ||
-        getEffectiveRuleRole() == 'tasador-creador' ||
-        request.auth.token.get('email', '') == 'bernisotoraya@gmail.com' ||
-        request.auth.token.get('email', '') == 'admin@bafer.local'
+        getEffectiveRuleRole() == 'tasador-creador'
       );
     }
 
@@ -46,9 +44,8 @@ service cloud.firestore {
 
     function isAdmin() {
       return isSignedIn() && (
-        getUserRole() == 'admin' ||
-        request.auth.token.get('email', '') == 'bernisotoraya@gmail.com' ||
-        request.auth.token.get('email', '') == 'admin@bafer.local'
+        // Hispanesa: sin correos con permisos fijos; el Súper-Admin se asigna en users/{uid}.role
+        getUserRole() == 'admin'
       );
     }
 

@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import admin from 'firebase-admin';
+import { BASE_DATOS_HISPANESA } from '../../config/entornoHispanesa';
 import { getFirestore } from 'firebase-admin/firestore';
 import { initializeApp as initClientApp, getApps } from 'firebase/app';
 import { getAuth as getClientAuth } from 'firebase/auth';
@@ -124,7 +125,7 @@ async function backfillReservedPortalStatusForDb(targetDbId: string): Promise<{ 
 async function backfillReservedPortalStatus(targetDbs?: string[]) {
   const dbsToBackfill = targetDbs && targetDbs.length > 0
     ? targetDbs
-    : ['baffer-test', 'baffer-main'];
+    : [BASE_DATOS_HISPANESA];
   const results = [];
   for (const dbId of dbsToBackfill) {
     const res = await backfillReservedPortalStatusForDb(dbId);
@@ -234,7 +235,7 @@ async function backfillSoldVehiclesPortalStatusForDb(targetDbId: string): Promis
 async function backfillSoldVehiclesPortalStatus(targetDbs?: string[]) {
   const dbsToBackfill = targetDbs && targetDbs.length > 0
     ? targetDbs
-    : ['baffer-test', 'baffer-main'];
+    : [BASE_DATOS_HISPANESA];
   const results = [];
   for (const dbId of dbsToBackfill) {
     const res = await backfillSoldVehiclesPortalStatusForDb(dbId);

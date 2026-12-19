@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef, Suspense } from 'react';
-import { DEFAULT_OWNER_EMAIL } from './config/appConfig';
+import { DEFAULT_OWNER_EMAIL, esCorreoPropietario } from './config/appConfig';
 import { lazyWithRetry } from './lib/lazyWithRetry';
 import { Appraisal, PhotoEntry, Checklist, ValuationData, Signatures, User, Dotacion } from './types';
 
@@ -231,9 +231,7 @@ export default function App() {
         if (!data || typeof data.role !== 'string' || !data.role.trim()) return;
         setUser((prev) => {
           if (!prev || prev.id !== uid) return prev;
-          const isAdminSeed =
-            prev.email?.toLowerCase() === 'admin@bafer.local' ||
-            prev.email?.toLowerCase() === OWNER_EMAIL.toLowerCase();
+          const isAdminSeed = esCorreoPropietario(prev.email);
           const nextRole = (isAdminSeed ? 'admin' : data.role) as User['role'];
           if (
             prev.role === nextRole &&
@@ -1376,7 +1374,7 @@ const safeParseLocalStorage = (key: string, fallback: any = []) => {
           let userData: User;
           
           // Seed admin check
-          const isAdminSeed = firebaseUser.email?.toLowerCase() === 'admin@bafer.local' || firebaseUser.email?.toLowerCase() === OWNER_EMAIL.toLowerCase();
+          const isAdminSeed = esCorreoPropietario(firebaseUser.email);
           
           try {
             const userDoc = await getDoc(userRef);
@@ -1479,6 +1477,8 @@ const safeParseLocalStorage = (key: string, fallback: any = []) => {
   }, []);
 
   const handleForgotPassword = async () => {
+    // Hispanesa: con el correo desactivado nunca se recurre al envío de Firebase.
+    const correoBloqueado = Boolean((window as any).__BAFER_RUNTIME_CONFIG__?.correoDesactivado);
     if (!loginData.username) {
       setLoginError("Por favor, introduce tu correo electrónico para recuperar la contraseña.");
       return;
@@ -1494,9 +1494,13 @@ const safeParseLocalStorage = (key: string, fallback: any = []) => {
       });
       const data = await res.json();
 
-      if (data.fallbackToClient) {
+      if (data.fallbackToClient && !correoBloqueado) {
         await sendPasswordResetEmail(auth, email);
         alert("Se ha enviado un correo con instrucciones para restablecer tu contraseña.");
+        return;
+      }
+      if (data.fallbackToClient && correoBloqueado) {
+        setLoginError("El correo está desactivado en este entorno. Pide a un administrador que te cambie la contraseña.");
         return;
       }
 
@@ -1513,6 +1517,10 @@ const safeParseLocalStorage = (key: string, fallback: any = []) => {
       }
     } catch (err: any) {
       console.warn("Server reset endpoint error, trying client SDK fallback:", err);
+      if (correoBloqueado) {
+        setLoginError("El correo está desactivado en este entorno. Pide a un administrador que te cambie la contraseña.");
+        return;
+      }
       try {
         await sendPasswordResetEmail(auth, email);
         alert("Se ha enviado un correo con instrucciones para restablecer tu contraseña.");
@@ -1540,7 +1548,7 @@ const safeParseLocalStorage = (key: string, fallback: any = []) => {
       try {
         await signInWithEmailAndPassword(auth, email, loginData.password);
         
-        const isAdminSeed = email.toLowerCase() === 'admin@bafer.local' || email.toLowerCase() === OWNER_EMAIL.toLowerCase();
+        const isAdminSeed = esCorreoPropietario(email);
         const userRef = doc(db, 'users', auth.currentUser!.uid);
         const userDoc = await getDoc(userRef);
 

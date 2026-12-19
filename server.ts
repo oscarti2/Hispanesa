@@ -2,7 +2,7 @@ console.log("SERVER.TS EXECUTING");
 import express from "express";
 import rateLimit from "express-rate-limit";
 import { logger } from "./src/server/logger.js";
-import { sendEmail } from "./src/services/emailService.js";
+import { sendEmail, configurarRegistroCorreosBloqueados, COLECCION_CORREOS_BLOQUEADOS, correoDesactivado } from "./src/services/emailService.js";
 import { createErrorMonitor } from "./src/server/errorMonitoringService.js";
 import {
   APPRAISAL_LIST_SELECT_FIELDS,
@@ -58,6 +58,7 @@ import {
   resolveServerFirestoreDatabaseId,
   resolveStockPhotosRootPrefix,
 } from "./src/config/firestoreDb.js";
+import { comprobarEntornoHispanesa, PROYECTO_HISPANESA, BUCKET_HISPANESA } from "./src/config/entornoHispanesa.js";
 import path from "path";
 import fs from "fs";
 import zlib from "zlib";
@@ -76,7 +77,7 @@ if (process.env.NODE_ENV !== 'test') {
 initVertexCredentialsFile();
 
 // Initialize Firebase Admin SDK with proper project settings and Service Account for full access
-let fbProjectId = "ai-studio-applet-webapp-cdd3a";
+let fbProjectId = PROYECTO_HISPANESA;
 let fbApiKey = process.env.FIREBASE_API_KEY || "";
 let useAdminSdk = true;
 try {
@@ -229,6 +230,10 @@ const {
 
 export { safeAddDoc, safeUpdateDoc, safeGetDoc, safeGetDocs };
 
+// Hispanesa: los correos bloqueados por CORREO_DESACTIVADO se guardan para poder revisarlos.
+configurarRegistroCorreosBloqueados((correo) => safeAddDoc(COLECCION_CORREOS_BLOQUEADOS, correo));
+console.log(`[BOOT] Correo: ${correoDesactivado() ? 'DESACTIVADO (se registra en correos_bloqueados, no se envía nada)' : 'activado'}`);
+
 export const errorMonitor = createErrorMonitor({
   getDoc: safeGetDoc,
   setDoc: safeSetDoc,
@@ -246,8 +251,18 @@ const storage = new Storage(
     ? { keyFilename: VERTEX_CREDENTIALS_TMP_PATH }
     : {}
 );
-const bucketName = process.env.FIREBASE_STORAGE_BUCKET || "ai-applet-storage-cdd3a";
+const bucketName = process.env.FIREBASE_STORAGE_BUCKET || BUCKET_HISPANESA;
 const bucket = storage.bucket(bucketName);
+
+// Candado Hispanesa: si algo apunta a producción (proyecto, base de datos o bucket), no arranca.
+if (process.env.NODE_ENV !== 'test') {
+  comprobarEntornoHispanesa({
+    proyecto: fbProjectId,
+    baseDatos: FIRESTORE_DB_ID,
+    bucket: bucketName,
+    proyectoVertex: process.env.VERTEX_PROJECT_ID,
+  });
+}
 
 async function saveFileWithFallback(fileName: string, base64Data: string, contentType: string): Promise<string> {
   const localDir = path.join(process.cwd(), 'assets', 'uploads');
@@ -2124,6 +2139,7 @@ async function startServer() {
         firestoreDatabaseId: FIRESTORE_DB_ID,
         stockPhotosPrefix: STOCK_PHOTOS_PREFIX,
         appVersion: APP_VERSION,
+        correoDesactivado: correoDesactivado(),
       })};</script>`;
       const cachedIndexHtml = fs.existsSync(indexHtmlPath)
         ? fs.readFileSync(indexHtmlPath, "utf-8").replace("</head>", `${runtimeConfigScript}</head>`)

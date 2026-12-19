@@ -99,9 +99,15 @@ vi.mock('firebase-admin/firestore', () => ({
 
 const mockSendEmail = vi.fn().mockResolvedValue({ messageId: 'msg-123' });
 vi.mock('../../services/emailService.js', () => ({
+  configurarRegistroCorreosBloqueados: () => {},
+  correoDesactivado: () => false,
+  COLECCION_CORREOS_BLOQUEADOS: 'correos_bloqueados',
   sendEmail: (...args: any[]) => mockSendEmail(...args),
 }));
 vi.mock('../../services/emailService', () => ({
+  configurarRegistroCorreosBloqueados: () => {},
+  correoDesactivado: () => false,
+  COLECCION_CORREOS_BLOQUEADOS: 'correos_bloqueados',
   sendEmail: (...args: any[]) => mockSendEmail(...args),
 }));
 

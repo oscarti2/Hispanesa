@@ -820,7 +820,7 @@ export default function UserManagement({ currentUser: propUser, rolePermissions:
               } else {
                 if (cleanData.error === "api_disabled") {
                   setApiError({ 
-                    projectId: cleanData.projectId || "ai-studio-applet-webapp-cdd3a", 
+                    projectId: cleanData.projectId || "hispanesa", 
                     actionType: 'create',
                     errorMsg: "El email ya está registrado en Firebase, pero no figura en tu base de datos de usuarios. No pudimos realizar la limpieza automática porque la API de Google de administración de identidades no está activada."
                   });
@@ -958,7 +958,7 @@ export default function UserManagement({ currentUser: propUser, rolePermissions:
       if (!response.ok) {
         if (errData.error === "api_disabled") {
           setApiError({ 
-            projectId: errData.projectId || "ai-studio-applet-webapp-cdd3a", 
+            projectId: errData.projectId || "hispanesa", 
             actionType: 'delete',
             errorMsg: errData.message || "La API de administración de identidades está desactivada en tu proyecto de Google Cloud."
           });

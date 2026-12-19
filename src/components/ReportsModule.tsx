@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { BarChart3, TrendingUp, ShoppingBag, Filter, Search, Download, LayoutList, Check, Settings2, X, Plus, Share2, Users, Globe, Lock, FolderHeart } from 'lucide-react';
-import { DEFAULT_OWNER_EMAIL, DEFAULT_LOCAL_ADMIN_EMAIL } from '../config/appConfig';
+import { esCorreoPropietario } from '../config/appConfig';
 import { Appraisal } from '../types';
 import { ReportIndicatorsList, defaultIndicators } from './ReportIndicators';
 import { ReportIndicator } from '../types';
@@ -101,8 +101,7 @@ export default function ReportsModule({
   const currentUserEmail = currentUser?.email || auth.currentUser?.email || '';
   const isAdmin = currentUser?.role === 'admin' || 
                   (Boolean(currentUserId) && usersRolesMap[currentUserId] === 'admin') ||
-                  currentUserEmail === DEFAULT_LOCAL_ADMIN_EMAIL || 
-                  currentUserEmail === DEFAULT_OWNER_EMAIL;
+                  esCorreoPropietario(currentUserEmail);
   const effectiveHasReportPermission = hasReportPermission || isAdmin;
 
   const rentingReportRows = useMemo(

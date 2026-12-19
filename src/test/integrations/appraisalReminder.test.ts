@@ -341,6 +341,9 @@ vi.mock('@google/genai', () => {
 // Mock the emailService
 vi.mock('../../services/emailService', () => {
   return {
+    configurarRegistroCorreosBloqueados: () => {},
+    correoDesactivado: () => false,
+    COLECCION_CORREOS_BLOQUEADOS: 'correos_bloqueados',
     sendEmail: vi.fn().mockResolvedValue({ messageId: 'mock-email-id' })
   };
 });

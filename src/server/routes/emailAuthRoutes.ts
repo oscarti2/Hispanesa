@@ -33,7 +33,15 @@ export function registerEmailAuthRoutes(app: express.Express, deps: EmailAuthRou
         html: html || "<h1>Prueba Exitosa</h1><p>Este es un correo de prueba enviado desde la aplicación de Tasación Inteligente.</p>"
       });
       
-      res.json({ success: true, message: "Correo enviado correctamente", messageId: result.messageId });
+      const bloqueado = Boolean((result as any).bloqueado);
+      res.json({
+        success: true,
+        bloqueado,
+        message: bloqueado
+          ? "Correo desactivado en este entorno (CORREO_DESACTIVADO): no se ha enviado, queda registrado en correos_bloqueados"
+          : "Correo enviado correctamente",
+        messageId: result.messageId,
+      });
     } catch (error: any) {
       console.error("Error al enviar correo de prueba:", error);
       res.status(500).json({ success: false, error: error.message || "Error desconocido al enviar el correo" });
@@ -290,11 +298,20 @@ export function registerEmailAuthRoutes(app: express.Express, deps: EmailAuthRou
       let sentViaEmail = false;
       try {
         const { sendEmail } = await import("../../services/emailService.js");
-        await sendEmail({
+        const envio: any = await sendEmail({
           to: email,
           subject: finalSubject,
           html: finalHtml,
         });
+        if (envio?.bloqueado) {
+          // Hispanesa: correo desactivado. No se envía nada ni se recurre a Firebase.
+          return res.json({
+            success: true,
+            sentViaEmail: false,
+            correoDesactivado: true,
+            message: "El correo está desactivado en este entorno: no se ha enviado nada. Pide a un administrador que te cambie la contraseña.",
+          });
+        }
         sentViaEmail = true;
       } catch (mailErr: any) {
         console.warn("SMTP send failed or not configured for password reset email:", mailErr?.message);

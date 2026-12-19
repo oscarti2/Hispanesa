@@ -8,6 +8,9 @@ const mockAuthCollection: Record<string, any> = {};
 
 vi.mock('../../services/emailService', () => {
   return {
+    configurarRegistroCorreosBloqueados: () => {},
+    correoDesactivado: () => false,
+    COLECCION_CORREOS_BLOQUEADOS: 'correos_bloqueados',
     sendEmail: vi.fn(async () => ({ messageId: 'mock-msg-id' }))
   };
 });

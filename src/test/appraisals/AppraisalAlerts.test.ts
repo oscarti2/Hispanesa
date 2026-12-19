@@ -12,6 +12,9 @@ import {
 
 const sendEmailMock = vi.fn(async () => ({ messageId: 'mock-msg-id' }));
 vi.mock('../../services/emailService.js', () => ({
+  configurarRegistroCorreosBloqueados: () => {},
+  correoDesactivado: () => false,
+  COLECCION_CORREOS_BLOQUEADOS: 'correos_bloqueados',
   sendEmail: (...args: any[]) => (sendEmailMock as any)(...args),
 }));
 

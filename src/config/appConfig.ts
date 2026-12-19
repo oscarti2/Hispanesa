@@ -13,7 +13,14 @@ function readEnv(key: string): string | undefined {
 export const DEFAULT_OWNER_EMAIL =
   readEnv('VITE_OWNER_EMAIL') ||
   readEnv('OWNER_EMAIL') ||
-  'bernisotoraya@gmail.com';
+  // Hispanesa: sin propietario fijo por correo (el Súper-Admin se asigna en la base de datos)
+  '';
+
+/** true solo si hay propietario configurado y el correo coincide (nunca con correos vacíos). */
+export function esCorreoPropietario(email?: string | null): boolean {
+  const owner = DEFAULT_OWNER_EMAIL.trim().toLowerCase();
+  return Boolean(owner) && (email || '').trim().toLowerCase() === owner;
+}
 
 export const DEFAULT_LOCAL_ADMIN_EMAIL =
   readEnv('VITE_LOCAL_ADMIN_EMAIL') ||
