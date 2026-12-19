@@ -43,7 +43,7 @@ cambios de producción se traen como parche. El último commit de producción in
 
 ```bash
 git fetch apraivia main                       # solo lectura: el push a Apraivia está bloqueado
-BASE=$(cat .hispanesa-sync)
+BASE=$(tr -d "\r\n" < .hispanesa-sync)
 git diff --binary --full-index $BASE apraivia/main > /tmp/sync.patch
 git apply --3way /tmp/sync.patch              # resolver conflictos si los hay
 # Revisar que no entran referencias a producción (proyecto, baffer-*, correos fijos de admin)
