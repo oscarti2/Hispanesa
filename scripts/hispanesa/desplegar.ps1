@@ -11,11 +11,12 @@ param(
   [switch]$SoloComprobar,
   [string]$Cpu = '1',
   [string]$Memoria = '1Gi',
-  [int]$MinInstancias = 1,
+  # Hispanesa es un entorno de pruebas: se enciende solo cuando se usa (coste casi cero en reposo).
+  [int]$MinInstancias = 0,
   [int]$MaxInstancias = 2,
-  # CPU siempre activa: necesaria para que los procesos automaticos (Ayvens, renting,
-  # recordatorios) se ejecuten aunque nadie este usando la aplicacion.
-  [bool]$CpuSiempreActiva = $true
+  # Con CPU solo durante las peticiones los procesos automaticos no se ejecutan,
+  # asi que se desactivan (DISABLE_BACKGROUND_CRONS) y Ayvens/renting se lanzan a mano.
+  [bool]$CpuSiempreActiva = $false
 )
 
 $ErrorActionPreference = 'Stop'
@@ -69,7 +70,15 @@ $envVars = @(
   "APP_URL=$URL_APP",
   "PUBLIC_APP_URL=$URL_APP",
   "GOOGLE_CLOUD_PROJECT=$PROYECTO"
-) -join ','
+)
+if (-not $CpuSiempreActiva) { $envVars += 'DISABLE_BACKGROUND_CRONS=true' }
+$envVars = $envVars -join ','
+
+# Secretos guardados en Secret Manager (scripts/hispanesa/guardar-secreto.ps1): solo los que existan.
+$SECRETOS = @('GEMINI_API_KEY', 'ALD_FEED_URL', 'GMAIL_CLIENT_ID', 'GMAIL_CLIENT_SECRET', 'GMAIL_REFRESH_TOKEN', 'SERPER_API_KEY', 'CARFAX_CLIENT_ID', 'CARFAX_CLIENT_SECRET', 'JATO_API_USER', 'JATO_API_PASSWORD')
+$existentes = @(gcloud secrets list --project $PROYECTO --format 'value(name)' 2>$null)
+$secretos = @($SECRETOS | Where-Object { $existentes -contains $_ } | ForEach-Object { "$_=$($_):latest" })
+Write-Host ('    Secretos que usara el servidor: ' + $(if ($secretos.Count) { ($SECRETOS | Where-Object { $existentes -contains $_ }) -join ', ' } else { '(ninguno)' }))
 
 $argsDeploy = @(
   'run', 'deploy', $SERVICIO,
@@ -83,11 +92,12 @@ $argsDeploy = @(
   '--memory', $Memoria,
   '--min-instances', "$MinInstancias",
   '--max-instances', "$MaxInstancias",
-  '--timeout', '300',
+  '--timeout', '900',
   '--update-env-vars', $envVars,
   '--quiet'
 )
 if ($CpuSiempreActiva) { $argsDeploy += '--no-cpu-throttling' } else { $argsDeploy += '--cpu-throttling' }
+if ($secretos.Count) { $argsDeploy += @('--update-secrets', ($secretos -join ',')) }
 
 if ($SoloComprobar) {
   Paso 'Solo comprobacion: este seria el despliegue'
