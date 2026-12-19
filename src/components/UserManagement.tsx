@@ -43,6 +43,7 @@ import {
 } from '../lib/permissions';
 
 import PromptManagement from './PromptManagement';
+import { BotonAyuda } from './ayuda/Ayuda';
 
 const ImportModule = lazyWithRetry(() => import('./ImportModule'));
 const StockPhotosManager = lazyWithRetry(() =>
@@ -1236,7 +1237,7 @@ export default function UserManagement({ currentUser: propUser, rolePermissions:
                   <UserPlus size={22} />
                 </div>
                 <div>
-                  <h2 className="font-bold text-gray-900 leading-tight">Gestión de Accesos</h2>
+                  <h2 className="font-bold text-gray-900 leading-tight flex items-center gap-1.5">Gestión de Accesos <BotonAyuda pantalla="configuracion" /></h2>
                   <p className="text-[11px] font-medium text-gray-500 mt-0.5">
                     Da de alta cuentas internas, asigna roles (incluidos roles personalizados) y controla delegaciones.
                   </p>

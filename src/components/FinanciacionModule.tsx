@@ -13,6 +13,7 @@ import { financiacionApi, CocheFinanciable } from '../services/financiacionApi';
 import SelectCatalogo from './SelectCatalogo';
 import { formatoMiles } from '../lib/formato';
 import { exportarExcel, ColumnaExcel } from '../lib/exportarExcel';
+import { BotonAyuda } from './ayuda/Ayuda';
 
 // ---------- utilidades de formato ----------
 
@@ -453,7 +454,7 @@ export default function FinanciacionModule({ canManage }: { canManage: boolean }
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-            <h2 className="section-title mb-0">Financiación</h2>
+            <h2 className="section-title mb-0 flex items-center gap-1.5">Financiación <BotonAyuda pantalla="polizas" /></h2>
             <button onClick={exportar} disabled={!listado.length} className="btn-excel" title="Exportar a Excel las pólizas del listado">
               <Download size={14} /> Exportar
             </button>

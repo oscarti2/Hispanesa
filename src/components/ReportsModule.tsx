@@ -71,6 +71,7 @@ import {
   getReportFieldNumericValue,
   isReportFieldHidden,
 } from './reports/reportValueFormatter';
+import { BotonAyuda } from './ayuda/Ayuda';
 
 export { SIN_VALOR, coincideSeleccion };
 
@@ -1336,6 +1337,7 @@ export default function ReportsModule({
           <div className="flex items-center gap-2">
             <Filter size={16} className="text-gray-400" />
             <span className="text-xs font-bold text-gray-700">Gestión de Informes</span>
+            <BotonAyuda pantalla="informes" />
           </div>
           <div className="flex flex-wrap items-center gap-3">
             

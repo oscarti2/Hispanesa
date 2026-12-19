@@ -10,7 +10,7 @@
 param(
   [switch]$SoloComprobar,
   [string]$Cpu = '1',
-  [string]$Memoria = '1Gi',
+  [string]$Memoria = '2Gi',
   # Hispanesa es un entorno de pruebas: se enciende solo cuando se usa (coste casi cero en reposo).
   [int]$MinInstancias = 0,
   [int]$MaxInstancias = 2,

@@ -202,6 +202,7 @@ import {
   DOTACION_FIELDS,
 } from './lib/appraisalDefaults';
 import LoginView from './components/LoginView';
+import { BotonAyuda, IconoAyudaCabecera, AyudaHost } from './components/ayuda/Ayuda';
 
 const STEPS = [
   { id: 'details', label: 'Datos', icon: UserIcon },
@@ -3090,6 +3091,7 @@ const safeParseLocalStorage = (key: string, fallback: any = []) => {
   if (view === 'dashboard') {
     return (
       <div className="min-h-screen bg-gray-50 pb-20 md:pb-0 pt-16">
+        <AyudaHost usuario={user} />
         {/* Header Desktop & Mobile */}
         <header className="bg-white/80 backdrop-blur-md border-b px-4 py-3 flex justify-between items-center fixed top-0 left-0 right-0 z-50">
           <div 
@@ -3356,6 +3358,8 @@ const safeParseLocalStorage = (key: string, fallback: any = []) => {
             </div>
 
             <div className="h-6 w-px bg-gray-100 hidden md:block" />
+
+            <IconoAyudaCabecera usuario={user} />
 
             {/* Notifications Bell */}
             <div className="relative">
@@ -3759,6 +3763,7 @@ const safeParseLocalStorage = (key: string, fallback: any = []) => {
                     <h2 className="section-title mb-0">
                       {activeTab === 'compras' ? 'Historial y Gestión de Compras' : activeTab === 'ald' ? 'Stock de Vehículos' : activeTab === 'renting' ? 'Vehículos de Renting' : 'Historial de Tasaciones'}
                     </h2>
+                    <BotonAyuda pantalla={activeTab === 'compras' ? 'compras' : activeTab === 'ald' ? 'stock' : activeTab === 'renting' ? 'renting' : 'tasaciones'} />
                     {(activeTab === 'compras' || activeTab === 'ald' || activeTab === 'appraisals') && (
                       <button
                         type="button"
@@ -4906,6 +4911,7 @@ const safeParseLocalStorage = (key: string, fallback: any = []) => {
 
   return (
     <div className="h-screen flex flex-col bg-gray-50/50 overflow-hidden">
+      <AyudaHost usuario={user} />
       <header className="bg-white border-b px-4 py-3 flex items-center justify-between sticky top-0 z-[60]">
         <div className="flex items-center gap-3">
           <button onClick={() => setView('dashboard')} className="p-2 hover:bg-gray-100 rounded-full transition-colors">
@@ -4914,6 +4920,7 @@ const safeParseLocalStorage = (key: string, fallback: any = []) => {
           <div>
             <h1 className="font-bold text-gray-900 leading-tight text-sm">
               {isPurchase ? 'Nueva Compra / Stock' : 'Nueva Tasación'}
+              <BotonAyuda pantalla="tasacion-nueva" className="ml-1 align-middle" />
             </h1>
             <p className="text-[10px] font-bold text-toyota-red uppercase tracking-tight">{activeSteps[step]?.label || ''}</p>
           </div>

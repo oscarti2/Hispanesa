@@ -1,10 +1,12 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { X } from 'lucide-react';
+import { BotonAyuda } from '../ayuda/Ayuda';
+import type { PantallaAyuda } from '../../manual/pantallas';
 
 // Ventana de Logística, con el mismo aspecto que las de Pólizas.
-export default function ModalLogistica({ titulo, subtitulo, icono, onClose, children, ancho = 'max-w-2xl' }: {
-  titulo: string; subtitulo?: string; icono: React.ReactNode; onClose: () => void; children: React.ReactNode; ancho?: string;
+export default function ModalLogistica({ titulo, subtitulo, icono, onClose, children, ancho = 'max-w-2xl', ayuda }: {
+  titulo: string; subtitulo?: string; icono: React.ReactNode; onClose: () => void; children: React.ReactNode; ancho?: string; ayuda?: PantallaAyuda;
 }) {
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label={titulo}>
@@ -17,7 +19,7 @@ export default function ModalLogistica({ titulo, subtitulo, icono, onClose, chil
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 bg-toyota-red text-white rounded-xl flex items-center justify-center shadow-lg shadow-red-100">{icono}</div>
             <div>
-              <h2 className="text-lg font-black uppercase tracking-tight text-gray-900 leading-none">{titulo}</h2>
+              <h2 className="text-lg font-black uppercase tracking-tight text-gray-900 leading-none flex items-center gap-1.5">{titulo}{ayuda && <BotonAyuda pantalla={ayuda} />}</h2>
               {subtitulo && <p className="text-[10px] text-gray-500 font-bold uppercase mt-1">{subtitulo}</p>}
             </div>
           </div>

@@ -44,6 +44,7 @@ import {
   tablaCuotas,
 } from '../lib/rentingVista';
 import { EstadoCargaRenting, rentingApi } from '../services/rentingApi';
+import { BotonAyuda } from './ayuda/Ayuda';
 
 const POR_PAGINA = 10;
 
@@ -561,7 +562,7 @@ export default function RentingModule() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-            <h2 className="section-title mb-0">Vehículos de Renting</h2>
+            <h2 className="section-title mb-0 flex items-center gap-1.5">Vehículos de Renting <BotonAyuda pantalla="renting" /></h2>
             <button
               type="button"
               onClick={descargarExcel}

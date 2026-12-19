@@ -8,6 +8,7 @@ import DetalleViajeModal from './logistica/DetalleViajeModal';
 import ViajesPanel from './logistica/ViajesPanel';
 import { esResponsableLogistico, puedeCrearOrden, type UsuarioLogistica } from '../lib/logistica';
 import type { VistaOrdenes } from '../services/logisticaApi';
+import { BotonAyuda } from './ayuda/Ayuda';
 
 type Vista = VistaOrdenes | 'viajes' | 'transportistas';
 
@@ -59,7 +60,7 @@ export default function LogisticaModule({ usuario, abrirOrdenId, onOrdenAbierta 
     <div className="space-y-6" data-testid="modulo-logistica">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="section-title mb-0">Logística</h2>
+          <h2 className="section-title mb-0 flex items-center gap-1.5">Logística <BotonAyuda pantalla="logistica" /></h2>
           <p className="text-[11px] text-gray-500 font-medium mt-1">Órdenes de transporte de coches propios entre ubicaciones.</p>
         </div>
         <div className="flex gap-2">

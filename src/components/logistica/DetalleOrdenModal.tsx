@@ -178,6 +178,7 @@ export default function DetalleOrdenModal({ ordenId, usuario, onClose, onCambio,
 
   return (
     <ModalLogistica
+      ayuda="logistica-orden"
       titulo={o ? `Orden ${o.matricula}` : 'Orden de transporte'}
       subtitulo={o ? `${o.marca} ${o.modelo}`.trim() : undefined}
       icono={<Truck size={20} />}

@@ -1,0 +1,1568 @@
+Grupo Bafer · Concesionarios Oficiales Toyota y Lexus
+
+Tasación Inteligente VO
+
+Manual de usuario
+
+Versión 1.0 · 13/12/2026
+
+Tasación Inteligente VO · Manual de usuario · v1.0     1 / 83
+Índice                                                                                                              2 / 83
+
+ 1. Cómo usar este manual
+
+     Cómo encontrar lo que buscas en la ayuda.
+
+ 2. Primeros pasos
+
+     Entrar, moverse por la aplicación, avisos y forma de trabajar común a todas las pantallas.
+
+ 3. Roles y qué puede hacer cada uno
+
+     Los roles de la aplicación, las casillas individuales y la tabla de permisos.
+
+ 4. Guía rápida por rol
+
+     Las tareas más habituales de cada puesto, con enlace a su explicación.
+
+ 5. Tasaciones
+
+     Valorar el coche de un cliente, para aceptarlo como parte de pago (retoma) o para comprarlo.
+
+ 6. Compras
+
+     El registro de todos los coches propios, en venta o vendidos, con sus costes y márgenes.
+
+ 7. Stock
+
+     Los coches a la venta y todo lo necesario para recibirlos, prepararlos, publicarlos, reservarlos y venderlos.
+
+ 8. Logística
+
+     Pedir el traslado de un coche propio a otra ubicación, organizarlo en viajes y confirmar su llegada.
+
+ 9. Renting
+
+     Catálogo de ofertas de renting para consultarlas y ofrecerlas a clientes.
+
+10. Pólizas: Seguros y Financiación
+
+     Los seguros de los coches en uso y las pólizas bancarias con las que se financia el stock.
+
+11. Informes
+
+     Listados a medida de tasaciones y coches, con indicadores y exportación a Excel.
+
+12. Fotos Stock IA
+
+     Fotos de estudio de cada modelo y color para publicar los coches con una imagen homogénea.
+
+13. Configuración
+
+     Usuarios, permisos, catálogos y ajustes generales. Solo Súper-Admin.
+
+14. Ejemplos completos de principio a fin
+
+     Casos reales que recorren varios módulos.
+
+15. Restricciones y mensajes de error
+
+     Qué significa cada mensaje de error y qué hacer.
+
+16. Funciones con IA
+
+     Qué hace la IA, cuándo, y qué tienes que revisar.
+
+17. Preguntas frecuentes
+
+     Respuestas a las dudas más habituales.
+
+18. Glosario
+
+     Términos que se usan en la aplicación.
+
+19. Soporte
+
+     A quién acudir si algo no funciona.
+
+20. Historial de cambios
+
+     Cambios en este manual.
+
+Tasación Inteligente VO · Manual de usuario · v1.0
+Presentación
+
+Grupo Bafer · Concesionarios Oficiales Toyota y Lexus
+
+Guía práctica de la aplicación: para qué sirve cada pantalla, cómo se hace cada tarea paso a paso, qué puede
+hacer cada rol y qué significan los avisos y errores.
+
+Versión del manual           1.0
+Fecha                        13/12/2026
+Aplicación                   Tasación Inteligente VO (incluye el módulo Logística)
+Para quién                   Todos los usuarios de la aplicación
+
+Para qué sirve la aplicación
+
+Tasación Inteligente VO acompaña al vehículo de ocasión durante toda su vida en el grupo:
+  1. Tasar: el cliente trae su coche y se valora con fotos, estado y daños.
+  2. Comprar: si acepta la oferta, el coche pasa a Compras y a Stock sin volver a escribir sus datos.
+  3. Preparar: recepción en la campa o el concesionario, traslados, fotos y precio.
+  4. Vender: publicación en portales, reserva y venta.
+
+Todo el equipo trabaja sobre los mismos datos, en tiempo real, desde el ordenador, la tablet o el móvil. Cada
+persona ve solo los módulos y botones que necesita para su puesto.
+
+Módulo       Para qué sirve
+
+Tasaciones   Valorar coches de clientes. La IA lee la documentación, detecta daños en las fotos y propone un precio de
+             mercado.
+
+Compras      Registro de todos los coches comprados (también los vendidos), con costes y márgenes.
+
+Stock        Coches a la venta: recepción, ubicación, precio, fotos, publicación, reservas y ventas.
+
+Logística    Pedir y seguir los traslados de coches entre ubicaciones.
+
+Renting      Catálogo de ofertas de renting con sus cuotas.
+
+Pólizas      Seguros de los coches en uso y pólizas de financiación del stock.
+
+Informes     Listados a medida con indicadores, exportables a Excel.
+
+Fotos Stock  Fotos de estudio por modelo y color, generadas o ajustadas con IA.
+IA
+
+Configuración Usuarios, permisos, catálogos y ajustes (Súper-Admin).
+
+Tasación Inteligente VO · Manual de usuario · v1.0                                                    3 / 83
+Cómo usar este manual
+
+Encontrar una tarea
+
+     Desde cualquier pantalla: pulsa el botón ? que hay junto al título. Se abre la ayuda justo en la tarea de
+     esa pantalla.
+     Desde el menú Ayuda (icono ? de la cabecera): índice de capítulos a la izquierda y buscador arriba.
+     Escribe lo que quieres hacer («reservar», «traslado», «póliza») y elige el resultado.
+     Por rol: el capítulo Guía rápida por rol resume las tareas de cada puesto.
+La ayuda te muestra primero lo que corresponde a tu rol. Si quieres ver todo, pulsa Ver todo el manual.
+
+Tasación Inteligente VO · Manual de usuario · v1.0  4 / 83
+En el móvil, el índice es un desplegable bajo el buscador. Pulsa una captura para verla en grande y pulsa
+fuera (o Esc) para cerrarla.
+
+Tasación Inteligente VO · Manual de usuario · v1.0                                                         5 / 83
+Cómo está escrito
+
+     Los botones y opciones aparecen en negrita, tal como se ven en la pantalla: Nueva orden, Guardar.
+     Los mensajes de la aplicación aparecen entre comillas: «La fecha límite es obligatoria.».
+     Los pasos van numerados y en orden.
+     Las imágenes son capturas de la aplicación con datos de demostración (matrículas acabadas en DMN,
+     clientes y usuarios ficticios). Lo que veas en tu pantalla puede variar un poco según tu rol.
+
+   Ejemplo · Los recuadros de ejemplo cuentan un caso real del día a día.
+
+   Consejo · Los consejos ahorran tiempo o evitan errores frecuentes.
+
+   Importante · Los avisos importantes explican restricciones: lo que no se puede hacer y por qué.
+
+Novedades
+
+Cuando se actualiza la ayuda, el menú Ayuda muestra un punto y el apartado Novedades en la ayuda con
+los cambios desde tu última visita. El historial completo está en el capítulo Historial de cambios.
+
+Tasación Inteligente VO · Manual de usuario · v1.0  6 / 83
+Primeros pasos
+
+Entrar en la aplicación
+
+  1. Abre la dirección de la aplicación en el navegador (Chrome, Edge o Safari).
+  2. Escribe tu Email y tu Contraseña y pulsa Entrar. Si tu cuenta es de Google, puedes pulsar Entrar con
+
+     Google.
+
+En el móvil la pantalla es la misma, adaptada al tamaño:
+
+Tasación Inteligente VO · Manual de usuario · v1.0        7 / 83
+   Consejo · En el móvil, abre el menú del navegador y elige «Añadir a pantalla de inicio»: tendrás la
+   aplicación como un icono más.
+
+   Importante · Solo pueden entrar los usuarios dados de alta por un Súper-Admin. Si ves «Tu usuario no
+   está registrado en el sistema o ha sido eliminado por un administrador.», pide el alta. Si eres cliente
+   invitado y ves «Tu invitación de acceso ha expirado…», contacta con tu asesor para renovarla.
+
+He olvidado mi contraseña
+
+  1. En la pantalla de acceso, escribe tu email.
+  2. Pulsa ¿Has olvidado tu contraseña?.
+  3. Recibirás un correo con un enlace para crear una contraseña nueva. Aparece el mensaje «Se ha enviado
+
+     un correo con instrucciones para restablecer tu contraseña.».
+
+Tasación Inteligente VO · Manual de usuario · v1.0  8 / 83
+   Importante · Si no has escrito el email, la aplicación lo pide: «Por favor, introduce tu correo electrónico
+   para recuperar la contraseña.». Si lo pides muchas veces seguidas, verás «Demasiadas solicitudes de
+   restablecimiento. Inténtalo en unos minutos.».
+
+La cabecera
+
+La cabecera está siempre visible:
+     Pestañas de módulos: Tasaciones, Compras, Stock, Logística, Renting, Pólizas, Informes, Configuración…
+     Solo ves las de tu rol.
+     Campana: tus avisos. El número rojo indica cuántos tienes sin leer.
+     Ayuda (?): este manual.
+     Tu nombre y rol: al pulsarlo, cierras sesión.
+
+Tasación Inteligente VO · Manual de usuario · v1.0  9 / 83
+Usar la aplicación en el móvil
+
+En el móvil las pestañas no caben: pulsa el botón de menú de la cabecera para desplegar los módulos.
+
+Tasación Inteligente VO · Manual de usuario · v1.0                                                    10 / 83
+Avisos (la campana)                                 11 / 83
+
+La campana reúne los avisos que te afectan:
+
+Tasación Inteligente VO · Manual de usuario · v1.0
+Aviso                                               Quién lo recibe
+Tasación nueva pendiente de tasar                   Tasadores, Responsables y Súper-Admin (también por correo)
+Orden de transporte nueva                           Responsables logísticos y Súper-Admin
+Transporte asignado o cambiado                      Quien pidió el traslado
+Viaje cambiado (fecha o transportista)              Quien pidió el traslado
+Coche recibido                                      Quien pidió el traslado y el responsable que lo asignó
+
+1. Pulsa la campana para ver la lista.
+2. Pulsa un aviso para abrir directamente la tasación u orden a la que se refiere.
+3. Usa la papelera de un aviso para quitarlo, o Borrar todas.
+
+   Importante · Nunca recibes avisos de lo que haces tú mismo. Si llevas mucho tiempo con la página
+   abierta y no llegan avisos, recárgala.
+
+Cómo se trabaja en todas las pantallas
+
+     Buscar: el cuadro de búsqueda encuentra por matrícula (y, según la pantalla, bastidor, cliente o modelo).
+     Da igual mayúsculas o minúsculas.
+     Filtrar: los desplegables de filtro reducen la lista. Limpiar filtros lo deja todo como al principio.
+     Abrir una ficha: pulsa la tarjeta o la fila.
+     Editar: en la ficha, pulsa el lápiz, haz los cambios y Guardar. Si intentas cerrar con cambios sin guardar, la
+     aplicación te pregunta.
+     Histórico: el botón Histórico de cada ficha muestra quién cambió qué, cuándo, y el valor anterior y el
+     nuevo.
+
+Tasación Inteligente VO · Manual de usuario · v1.0                                                              12 / 83
+Exportar: en los listados, Exportar descarga a Excel lo que estás viendo, con los filtros aplicados.
+
+Tasación Inteligente VO · Manual de usuario · v1.0                                                    13 / 83
+Roles y qué puede hacer cada uno
+
+Los roles
+
+Cada usuario tiene un rol, que decide qué módulos ve y qué botones tiene.
+
+Rol (como aparece en              Para quién
+pantalla)
+Súper-Admin                       Administradores de la aplicación. Tiene todos los permisos, incluida la Configuración.
+Responsable                       Jefes de VO: gestionan tasaciones, compras y stock.
+Tasador                           Valoran los coches y fijan la oferta.
+Vendedor                          Comerciales: crean tasaciones de sus clientes, consultan stock y piden traslados.
+Administración                    Datos de compra y venta, ubicación y documentación de los coches.
+Financiero                        Seguros y pólizas de financiación.
+Mantenimiento                     Taller y campa: corrigen datos y fotos de los coches, sin ver precios.
+Invitado (Cliente)                Cliente que recibe una invitación para tasar su propio coche desde casa. Su acceso caduca en
+                                  la fecha indicada en la invitación.
+
+Además del rol, cada usuario puede tener dos casillas individuales, que marca un Súper-Admin:
+
+     Ver datos financieros: ver costes, IVA, precio de coste y margen de los coches.
+     Resp. logística: ser responsable logístico (asignar órdenes a viajes, cambiar viajes, reabrir órdenes,
+     gestionar transportistas).
+
+Un Súper-Admin también puede crear roles personalizados a partir de uno de estos (ver Roles
+personalizados).
+
+Importante · La tabla de este capítulo muestra los permisos por defecto. Un Súper-Admin puede
+cambiarlos para cada rol en Configuración → Usuarios & Permisos → Permisos por rol, así que en tu
+empresa pueden ser algo distintos. Si te falta un botón o una pestaña que necesitas, consúltalo con un
+Súper-Admin.
+
+Tabla de permisos por rol
+
+✔ = puede · — = no puede · casilla = solo si tiene marcada la casilla individual. El Súper-Admin puede
+hacerlo todo.
+
+Acción                                              Resp.  Tasador  Vendedor  Admón.  Financ.  Mant.  Invitado
+Crear tasación                                      ✔      ✔        ✔         ✔       —        —      ✔ (solo retoma, con
+                                                                                                      todas las fotos)
+Ver todas las tasaciones                            ✔      ✔        ✔         ✔       ✔        ✔      — (solo las suyas)
+Ver precios y ofertas                               ✔      ✔        ✔         ✔       ✔        —      —
+Poner la oferta y editar precios                    ✔      ✔        —         —       —        —      —
+Editar todos los campos                             ✔      ✔        —         —       —        ✔      —
+
+Tasación Inteligente VO · Manual de usuario · v1.0                                                           14 / 83
+Acción                                              Resp. Tasador Vendedor Admón. Financ. Mant. Invitado
+
+Pasar una tasación a Stock (comprado) ✔                ✔  —                  —  —  —  —
+
+Consultar CARFAX                                    ✔  ✔  ✔                  ✔  —  ✔  —
+
+Enviar al CRM                                       ✔  ✔  —                  ✔  —  —  —
+
+Imprimir / PDF                                      ✔  ✔  ✔                  ✔  —  —  —
+
+Invitar clientes                                    —  —  ✔                  —  —  —  —
+
+Ver Compras                                         ✔  ✔  —                  ✔  ✔  ✔  —
+
+Crear coche DEMO                                    ✔  —  —                  —  —  —  —
+
+Crear Compra Externa                                ✔  ✔  ✔                  ✔  —  —  —
+
+Ver Stock                                           ✔  ✔  ✔                  ✔  ✔  ✔  —
+
+Editar ubicación, destino, fechas y                 ✔  —  —                  ✔  —  ✔  —
+
+sociedad
+
+Recepción del coche                                 ✔  ✔  ✔                  ✔  ✔  ✔  —
+
+Reservas y Registro de Venta                        ✔  ✔  —                  —  —  ✔  —
+
+Ver costes y margen                                 casilla casilla casilla  casilla casilla casilla —
+
+Maquetar fotos con IA                               ✔  ✔  ✔                  ✔  —  ✔  —
+
+Ver Renting                                         ✔  ✔  ✔                  ✔  —  ✔  —
+
+Ver y gestionar Seguros y Financiación —               —  —                  —  ✔  —  —
+
+Ver Informes                                        —  ✔  —                  —  ✔  —  —
+
+Fotos Stock IA                                      —  —  —                  —  —  —  —
+
+Logística: ver, pedir traslados,                    ✔  ✔  ✔                  ✔  ✔  ✔  —
+
+comentar, confirmar recepción, recibir
+
+viajes
+
+Logística: asignar a viajes, cambiar                casilla casilla casilla  casilla casilla casilla —
+viajes, reabrir, transportistas
+
+Configuración                                       —  —  —                  —  —  —  —
+
+Importante · Algunas restricciones no dependen de la configuración y se aplican siempre:
+
+     Una recepción completada solo la puede corregir un Súper-Admin.
+     Pasar una tasación a Stock solo lo pueden hacer Súper-Admin, Tasador y Responsable.
+     El Invitado nunca ve Informes, Logística, ni puede gestionar reservas y ventas.
+     Si no tienes la casilla Ver datos financieros, los costes y el margen no llegan a tu pantalla.
+
+Tasación Inteligente VO · Manual de usuario · v1.0                                                        15 / 83
+Guía rápida por rol
+
+Busca tu puesto y sigue los enlaces a cada tarea.
+
+Vendedor (comercial)
+
+     Tasar el coche de un cliente que quiere cambiar de coche → Crear una tasación.
+     Ver si ya está valorada → El listado de tasaciones.
+     Invitar a un cliente a tasar su coche desde casa → Invitar a un cliente.
+     Buscar un coche para un cliente → El listado de Stock.
+     Traer un coche a tu concesionario para enseñarlo → Pedir un traslado y Confirmar la recepción.
+     Consultar una cuota de renting → Buscar una oferta de renting.
+
+Tasador
+
+     Ver las tasaciones pendientes (también llegan a la campana) → El listado de tasaciones.
+     Valorar con la ayuda de la IA y poner la oferta → Valorar una tasación.
+     Marcar el coche como comprado → Comprar el coche.
+
+Responsable de VO
+
+     Todo lo del tasador, más el seguimiento de compras y stock → Compras, Stock.
+     Dar de alta coches DEMO o compras externas → Dar de alta una compra directa.
+     Preparar los coches para la venta → Preparar el coche para la venta.
+
+Administración
+
+     Completar los datos de compra (sociedad, fechas, costes) → Datos de compra.
+     Mantener la ubicación de los coches → Recibir un coche y Logística.
+
+Financiero
+
+     Dar de alta y asignar seguros → Nueva póliza y Asignar a un coche.
+     Pólizas de financiación del stock → Financiación.
+     Informes → Crear un informe.
+
+Mantenimiento (taller y campa)
+
+     Recibir los coches que llegan → Recibir un coche.
+     Anotar lo que se entrega con un traslado → Comentarios de entrega.
+     Corregir datos y fotos de un coche → La ficha del coche.
+
+Responsable logístico
+
+     Ver las órdenes nuevas (llegan a la campana) → La pantalla de Logística.
+     Meter las órdenes en viajes → Asignar a un viaje.
+     Preparar la hoja de carga, cambiar o recibir un viaje → Viajes.
+
+Tasación Inteligente VO · Manual de usuario · v1.0                                                   16 / 83
+     Reabrir una orden o gestionar transportistas → Reabrir, Transportistas.
+
+Súper-Admin
+
+     Dar de alta usuarios y ajustar permisos → Usuarios y permisos.
+     Añadir opciones a los desplegables → Catálogos.
+     Corregir una recepción completada → Recibir un coche.
+
+Cliente invitado
+
+     Tasar tu coche desde casa → Ejemplo: el cliente tasa su coche desde casa.
+
+Tasación Inteligente VO · Manual de usuario · v1.0                              17 / 83
+Tasaciones
+
+Una tasación es la valoración del coche de un cliente. Puede ser una Retoma (el cliente lo entrega al comprar
+otro coche) o una Compra (el grupo compra el coche).
+
+Estado                   Qué significa                                      Quién actúa ahora
+Pendiente (pendiente de  Creada, sin oferta todavía.                        El tasador.
+tasar)
+Tasado                   Tiene una oferta final.                            El vendedor habla con el
+                                                                            cliente.
+Comprado                 El cliente aceptó; el coche ha pasado a Compras y  Administración y VO.
+                         Stock.
+
+El listado de tasaciones
+
+Al entrar en Tasaciones ves las tasaciones de la más reciente a la más antigua. Cada tarjeta muestra el coche,
+la matrícula, el estado, la oferta, el cliente, el vendedor, el tasador, el coche en el que está interesado y las
+fechas.
+
+Si tu rol no tiene Ver todas las tasaciones, solo ves las tuyas.
+Los filtros de arriba permiten buscar por marca, modelo, bastidor, matrícula, vendedor, tasador y estado.
+
+Tasación Inteligente VO · Manual de usuario · v1.0                                                    18 / 83
+Crear una tasación
+
+  1. Pulsa el botón rojo + de abajo a la derecha.
+
+ 2. Tipo de tasación: elige Retoma o Compra.              19 / 83
+ 3. Tipo de vehículo: Vehículo Ocasión o Vehículo Nuevo.
+
+Tasación Inteligente VO · Manual de usuario · v1.0
+4. Fotos estandarizadas: pulsa cada hueco para hacer o subir la foto (frontal, diagonales, laterales, trasera,
+   ruedas, cuentakilómetros, tapicería, motor, maletero, techo, ficha técnica por delante y por detrás,
+   permiso de circulación, luna y la etiqueta del código del modelo). Las marcadas OBLIGATORIA son
+   imprescindibles en las retomas.
+
+   Con Subida inteligente (máx. 22) puedes subir todas las fotos de golpe: la IA coloca cada una en su
+   hueco.
+
+Tasación Inteligente VO · Manual de usuario · v1.0  20 / 83
+5. Datos que rellena la IA: al subir la ficha técnica, el permiso de circulación, el cuentakilómetros o la
+   etiqueta del código del modelo, la aplicación lee la foto y rellena matrícula, bastidor, marca y modelo,
+   fecha de matriculación, kilómetros y código del modelo. Revísalos siempre.
+
+6. Datos del vehículo: completa lo que falte. Son obligatorios Marca / Modelo, Acabado y Kilómetros,
+   además de la matrícula y el bastidor.
+
+  7. Datos del cliente: nombre, teléfono, email y DNI (opcional). En las retomas, también el coche en el que
+     está interesado (Interesado en) y la Fecha previsión entrega VN.
+
+  8. Marca Tiene IVA, Coche Probado y Verificado si corresponde.
+  9. Pulsa Siguiente. Mientras la IA revisa las fotos verás «Analizando fotos con IA…»: marca la lista de
+
+     comprobación, señala los daños en el dibujo y escribe observaciones por foto.
+10. En el paso Estado, revisa lo que ha marcado la IA: lista mecánica y de carrocería, desgaste de neumáticos
+
+     y daños en el dibujo del coche. Corrige lo que no sea cierto.
+11. Pulsa Finalizar Tasación. Queda Pendiente y los tasadores reciben el aviso en la campana y por correo.
+En el móvil se hace igual; es la forma más cómoda de hacer las fotos alrededor del coche:
+
+Tasación Inteligente VO · Manual de usuario · v1.0  21 / 83
+Importante · No puedes pasar al paso Estado sin la matrícula y el bastidor: aparece «Campos
+Obligatorios Faltantes» con la lista de lo que falta. En las retomas, si no eres Súper-Admin, también son
+obligatorias las fotos mínimas y decir si tiene segunda llave. En una Compra Externa la matrícula y el
+bastidor no son obligatorios.
+
+Tasación Inteligente VO · Manual de usuario · v1.0  22 / 83
+   Importante · Si la matrícula o el bastidor ya se tasaron antes, aparece «Vehículo ya tasado previamente»
+   con la oferta y la fecha anteriores. Úsalo como referencia y decide si sigues.
+
+   Ejemplo · Laura Comercial atiende a Javier Ejemplo Gómez, que quiere un C-HR nuevo y entregar su
+   Auris de 2017. Crea una Retoma, hace las fotos con el móvil y, al fotografiar la ficha técnica y el
+   cuentakilómetros, la aplicación rellena la matrícula 0021DMN, «TOYOTA AURIS» y 98.400 km. Escribe el
+   teléfono del cliente y «Interesado en: TOYOTA C-HR». En Estado la IA ha marcado un arañazo en la
+   puerta trasera izquierda; Laura lo confirma y finaliza. El tasador recibe el aviso.
+
+La ficha de la tasación
+
+Pulsa una tarjeta para abrir su ficha: datos del cliente, detalles del vehículo, dotación, fotos, estado y daños, y
+la valoración.
+
+Tasación Inteligente VO · Manual de usuario · v1.0  23 / 83
+Las fotos están en tres grupos: Fotos tasación, Fotos exposición y Fotos de daños.
+
+Botones de la parte de arriba de la ficha:
+
+Botón     Para qué sirve                                                    Quién lo tiene
+Papelera  Eliminar la tasación (pide confirmación y no se puede deshacer).  Según permisos
+
+Tasación Inteligente VO · Manual de usuario · v1.0                                                                   24 / 83
+Botón      Para qué sirve                                                 Quién lo tiene
+Documento  Exportar a PDF el informe de tasación.                         Con permiso de imprimir
+Lápiz      Editar la tasación.                                            Según permisos
+Histórico  Ver todos los cambios: quién, cuándo, valor anterior y nuevo.  Todos los que ven la ficha
+
+Valorar una tasación
+
+  1. Abre la tasación desde la campana o el listado.
+  2. Baja a Valoración y Oferta. Pulsa Recomendar Precio con IA (Internet): la IA busca coches parecidos
+
+     en portales y muestra el precio mínimo, medio y máximo de mercado, una oferta recomendada y los
+     anuncios que ha usado.
+  3. Revisa las fotos, el estado y los daños. Escribe el Reacondicionamiento (€) y Otros gastos (€) previstos.
+  4. Escribe la Oferta Inicial (€) (la primera que se le da al cliente) y la Oferta Final (€). Si la final es distinta
+     de la inicial, elige en Responsable quién autorizó el cambio: es obligatorio («Responsable obligatorio»).
+  5. Pulsa Actualizar Valoración. Con oferta final, la tasación pasa a Tasado.
+
+Tasación Inteligente VO · Manual de usuario · v1.0                                                    25 / 83
+6. Si quieres, responde a «¿Es correcta la valoración?». Si dices que no y explicas por qué, ayudas a afinar las
+   próximas recomendaciones.
+
+Importante · El precio que propone la IA es una referencia: la oferta la decide el tasador. Solo ven los
+precios quienes tienen Ver precios / ofertas, y solo los cambian Tasadores, Responsables y Súper-
+Admin.
+
+Tasación Inteligente VO · Manual de usuario · v1.0  26 / 83
+   Importante · Al guardar, la aplicación revisa las alertas de tasación que haya configurado un Súper-
+   Admin. Las que vienen de serie avisan por email a Tasadores y Responsables cuando el coche tiene más
+   de 150.000 km o cuando la oferta se aleja más de 750 € (por encima o por debajo) del precio que
+   propuso la IA, para revisar la valoración en equipo. Una alerta no se repite mientras no cambien los
+   datos que la dispararon (los km o la oferta).
+
+   Consejo · Consultar CARFAX muestra el historial del coche (kilómetros, siniestros). Pide confirmación
+   antes de lanzar la consulta, porque cada consulta tiene coste.
+
+Comprar el coche
+
+  1. Cuando el cliente acepta la oferta, abre la tasación y pulsa el lápiz (Editar Tasación).
+  2. En Valoración y Oferta, activa Vehículo Comprado e indica la fecha de compra.
+  3. Guarda. La tasación pasa a Comprado y el coche aparece en Compras y Stock con todos sus datos y
+
+     fotos.
+
+   Importante · Solo Súper-Admin, Tasador y Responsable pueden pasar una tasación a Stock. Si la
+   matrícula ya existe en Stock, aparece «Matrícula ya existente» y hay que revisar el duplicado antes de
+   seguir.
+
+Invitar a un cliente a tasar su coche
+
+  1. En Tasaciones, pulsa Invitar Usuarios.
+  2. Escribe el correo del cliente, hasta cuándo vale el acceso y, si quieres, el concesionario.
+
+Tasación Inteligente VO · Manual de usuario · v1.0                                                         27 / 83
+  3. Envía. El cliente recibe un correo para entrar.
+
+El cliente entra, crea una tasación de tipo Retoma, hace todas las fotos y rellena los datos de su coche. Solo
+ve sus propias tasaciones:
+
+Tasación Inteligente VO · Manual de usuario · v1.0  28 / 83
+Importante · El cliente invitado debe subir todas las fotos estandarizadas: si falta alguna, ve «Fotos
+Obligatorias Faltantes». No ve precios ni ofertas. Su acceso caduca en la fecha indicada.
+
+Tasación Inteligente VO · Manual de usuario · v1.0                                                      29 / 83
+Compras
+
+El listado de compras
+
+Compras reúne todos los coches propios del grupo: los que están en venta y los ya vendidos.
+     Los que vienen de una tasación comprada.
+     Los coches DEMO y las compras externas (comprados sin tasación, por ejemplo en una subasta).
+     No aparecen los coches de Ayvens ni las ofertas de renting.
+
+Arriba están el total y los filtros: matrícula, marca, modelo, sociedad, concesionario, estado del coche, estado
+en portales y estado de la venta.
+
+Para encontrar un coche concreto, escribe su matrícula en Buscar por matrícula:
+
+Tasación Inteligente VO · Manual de usuario · v1.0                               30 / 83
+   Consejo · Un coche sin fotos de exposición aparece tapado con la imagen «coche en preparación» hasta
+   que se le suben fotos.
+
+Dar de alta una compra directa
+
+  1. En Compras, pulsa el botón + (Nueva Compra / Entrada).
+  2. Elige el tipo: Compra, DEMO o Compra Externa (según tus permisos).
+  3. Sube las fotos (opcionales) y rellena los datos del coche como en una tasación: la IA también lee la ficha
+
+     técnica y el permiso de circulación.
+  4. Pulsa Guardar Vehículo. El coche entra en Compras y en Stock.
+
+   Importante · Solo el Responsable y el Súper-Admin pueden crear coches DEMO. La Compra Externa la
+   pueden crear Responsable, Tasador, Vendedor y Administración.
+
+Datos de compra
+
+Abre un coche para ver su ficha. La sección Datos de compra recoge:
+
+Tasación Inteligente VO · Manual de usuario · v1.0  31 / 83
+Grupo           Campos
+Compra          Sociedad compradora, origen, tipo de compra (Efectiva o Virtual), fecha de registro, fecha de entrada
+                contable, fecha de factura y fecha de pago.
+Ubicación y     Estado del coche, destino, concesionario, ubicación, asignado a y movimiento de destino.
+estado
+Costes          Precio de compra sin IVA, reacondicionamiento, vales, impuesto de matriculación, tipo de IVA (IVA o
+                REBU). La aplicación calcula IVA (€), Precio coste final y Margen.
+Datos           Peritación, cuotas, franquicias y valor de tasación.
+estimativos
+Datos de venta  PVP contado, descuento por financiación, PVP financiado (calculado), tipo de IVA y estado de la venta.
+
+Tasación Inteligente VO · Manual de usuario · v1.0  32 / 83
+Ejemplo · Un coche comprado por 12.000 € sin IVA, con 800 € de reacondicionamiento y tipo de IVA
+«IVA»: IVA (€) = 21 % de 12.800 € = 2.688 €; precio coste final = 15.488 €. Con un PVP contado de
+17.900 €, el margen es 2.412 €. Con «REBU» no se suma IVA y el coste final sería 12.800 €.
+
+Importante · Los costes, el IVA, el precio de coste y el margen solo los ve quien tiene la casilla Ver
+datos financieros (o es Súper-Admin). Sin ella, esos campos no llegan a tu pantalla. La ubicación, el
+destino, las fechas y la sociedad solo los editan Responsable, Administración, Mantenimiento y Súper-
+Admin.
+
+Tasación Inteligente VO · Manual de usuario · v1.0                                                      33 / 83
+Stock
+
+El listado de Stock
+
+Stock muestra los coches disponibles (no vendidos) con su foto de portada, matrícula, color, kilómetros,
+combustible, PVP contado, estado de la venta, concesionario, tipo de IVA y estado del coche.
+
+Incluir Ayvens: añade los coches que el grupo vende por cuenta de Ayvens. Por defecto no se incluyen.
+
+Tasación Inteligente VO · Manual de usuario · v1.0                                                        34 / 83
+Más filtros (Gestión) abre filtros adicionales (sociedad, origen, tipo de IVA, fechas…).
+
+     Hay filtros de precio, kilómetros y año de matriculación.                            35 / 83
+En el móvil, las tarjetas se ponen una debajo de otra:
+
+Tasación Inteligente VO · Manual de usuario · v1.0
+Importante · Si la misma matrícula está en dos fichas, el listado muestra las dos. Avisa a un Súper-
+Admin para corregir el duplicado: mientras tanto, por ejemplo, no se puede pedir un traslado de ese
+coche.
+
+Tasación Inteligente VO · Manual de usuario · v1.0                                                    36 / 83
+La ficha del coche
+
+Pulsa un coche para abrir su ficha: datos principales, detalles del vehículo, datos de compra, recepción, datos
+de venta, especificaciones, publicación y fotos.
+
+     Percha: descarga el cartel con el precio y los datos principales para colgarlo en el coche.
+     Lápiz: editar. Histórico: todos los cambios.
+
+Recibir un coche
+
+Cuando un coche llega a la campa o al concesionario, se registra su recepción:
+  1. Abre la ficha y pulsa el lápiz.
+  2. En Recepción del Coche pulsa Continuar recepción (o empezarla si es la primera vez).
+
+Tasación Inteligente VO · Manual de usuario · v1.0                                                37 / 83
+3. Rellena Kilómetros con su foto, Llaves (cuántos juegos) con su foto, Libros de documentación (sí / no)
+   con su foto y la Ubicación al recibirlo.
+
+4. Si te falta algo, guarda y sigue después: la ficha muestra «En curso» con quién la dejó guardada y
+   cuándo.
+
+5. Al completarla, los kilómetros y la ubicación pasan a la ficha del coche.
+
+Tasación Inteligente VO · Manual de usuario · v1.0                                                     38 / 83
+Importante · Para completar la recepción hacen falta todos los datos y las fotos; si falta algo aparece
+«Falta: …» con la lista. Una recepción completada ya no se puede cambiar: solo un Súper-Admin la
+puede corregir con Corregir recepción («Esta recepción ya está completada. Solo un administrador
+puede corregirla.»). Los clientes invitados no pueden registrar recepciones.
+
+Preparar el coche para la venta
+
+En modo edición:
+     Datos de venta: PVP contado y descuento por financiación; el PVP financiado se calcula solo.
+
+Tasación Inteligente VO · Manual de usuario · v1.0                                                       39 / 83
+Fotos exposición: las fotos reales para publicar. Marca la portada (Marcar como Portada).
+
+Seleccionar fotos de stock: usar un lote de fotos de estudio del mismo modelo y color (ver Fotos Stock
+IA).
+
+Publicación y portales: estado en portales (Visible / No visible) y argumento comercial con plantilla
+Toyota, Lexus u Otros.
+
+Tasación Inteligente VO · Manual de usuario · v1.0  40 / 83
+     Garantía: se calcula sola según la marca y la fecha de matriculación.
+
+   Importante · Un coche sin fotos de exposición no se puede poner Visible en portales («Sube fotos de
+   exposición para poder ponerlo Visible.») y en el listado aparece tapado como «coche en preparación».
+
+Reservar un coche
+
+  1. Abre la ficha y pulsa el lápiz.
+  2. Marca Reserva de Coche. Se rellenan la fecha de reserva y el vendedor de la reserva.
+  3. Sube el comprobante de pago de la reserva.
+  4. Guarda. El estado de la venta pasa a Reservado. Si quitas la reserva, vuelve a En venta.
+
+Tasación Inteligente VO · Manual de usuario · v1.0  41 / 83
+   Importante · El estado «Reservado» y la casilla «Reserva de Coche» van siempre juntos: si no coinciden,
+   la aplicación no guarda y lo explica («El Estado de la Venta es «Reservado» pero la casilla «Reserva de
+   Coche» no está marcada.»). Solo los roles con Gestionar reservas y ventas pueden hacerlo.
+
+Registrar la venta
+
+  1. En la ficha, abre Registro de Venta y marca el coche como vendido.
+  2. Rellena sociedad que vende, vendedor, tipo de venta, comprador y precio de venta (se propone el PVP
+
+     contado).
+  3. Si hay financiación: entidad, importe financiado, tarifa, meses y seguros.
+  4. Fechas de venta y de factura, y productos adicionales vendidos.
+  5. Guarda. El coche sale de Stock y queda como Vendido en Compras.
+
+   Ejemplo · Llega a la campa el Corolla Touring 0001DMN. Mario Taller hace la recepción: 38.450 km, 2
+   llaves, libros sí, ubicación Salamanca. Marketing selecciona las fotos de exposición y lo pone Visible. Un
+   cliente lo reserva y, a la semana, se registra la venta: desaparece de Stock y en Compras se ve vendido
+   con su margen.
+
+Tasación Inteligente VO · Manual de usuario · v1.0  42 / 83
+Logística
+
+Qué es una orden de transporte
+
+Una orden de transporte es la petición de llevar un coche propio de Stock a otra ubicación. Cada orden
+asignada va en un viaje: un camión con origen, destino, fecha y transportista que puede llevar varios coches.
+Al confirmar su llegada, la ubicación del coche en Stock se actualiza sola.
+
+Estado      Qué significa
+Solicitado  Alguien ha pedido el traslado. Falta el transporte.
+Asignado    Un responsable logístico la ha metido en un viaje (transportista y día).
+Recibido    Se ha confirmado la llegada. El coche ya está en el destino.
+Cancelado   La orden se anuló, con un motivo.
+
+Acción                                                   Cualquier usuario de         Responsable logístico
+                                                         Logística
+Ver órdenes y pedir traslados                            ✔                            ✔
+Editar motivo, destino y fecha límite                    Sus órdenes, en Solicitado   Órdenes en Solicitado o
+                                                                                      Asignado
+Asignar a un viaje, cambiar de viaje y cambiar un viaje  —                            ✔
+Cancelar                                                 Sus órdenes en Solicitado    ✔ (también en Asignado)
+Comentarios de entrega, confirmar recepción y recibir    ✔ (orden Asignado)           ✔
+un viaje
+Ver viajes y descargar la hoja de carga                  ✔                            ✔
+Reabrir una orden recibida; transportistas               —                            ✔
+
+Son responsables logísticos los usuarios con la casilla Resp. logística y los Súper-Admin. Los clientes
+invitados no ven Logística.
+
+La pantalla de Logística
+
+     Vistas: Pendientes (la fecha límite más próxima primero), Realizados, Canceladas, Viajes y
+     Transportistas.
+     Filtros por matrícula, motivo, destino y transportista.
+     Cada orden ocupa dos líneas: arriba, la solicitud y el coche; abajo, ubicación actual, destino, motivo,
+     transporte y número de viaje.
+     Colores: Vencida (rojo) si ha pasado la fecha límite y Menos de 48 h (ámbar) si vence pronto.
+
+Tasación Inteligente VO · Manual de usuario · v1.0                                                             43 / 83
+En el móvil:
+
+Pedir un traslado                                   44 / 83
+
+  1. Pulsa + Nueva orden.
+
+Tasación Inteligente VO · Manual de usuario · v1.0
+  2. En Coche, busca por matrícula, modelo o ubicación y márcalo.
+  3. Elige el Motivo: Venta, Enseñar, Preparar o Reubicar.
+  4. Elige la Ubicación destino (no aparece la ubicación actual del coche).
+  5. Indica la Fecha límite (hoy o posterior) y pulsa Crear orden. Los responsables logísticos reciben un
+
+     aviso.
+
+Si eres responsable logístico, marca Asignar ya a un viaje para meter la orden en un viaje al crearla (ver
+Asignar a un viaje).
+
+Importante · No se pueden elegir coches que ya tienen una orden pendiente («Ya tiene una orden
+pendiente»), con la matrícula repetida en Stock, de Ayvens o vendidos.
+
+Tasación Inteligente VO · Manual de usuario · v1.0                                                          45 / 83
+   Importante · Mensajes al crear la orden: «La fecha límite es obligatoria.», «La fecha límite no puede ser
+   anterior a hoy.», «Elige la ubicación destino.», «La ubicación destino es la ubicación actual del coche.»,
+   «La matrícula X está repetida en Stock. Hay que corregir el duplicado antes de pedir el traslado.».
+
+El detalle de una orden
+
+Pulsa una orden para ver la solicitud, el transporte, la recepción, el coche, los comentarios de entrega y el
+historial. En Viaje aparece su número: púlsalo para abrir el viaje. Los botones dependen del estado y de tu
+rol.
+
+Tasación Inteligente VO · Manual de usuario · v1.0  46 / 83
+Un usuario que no es responsable logístico ve la misma orden con menos botones:
+
+Asignar a un viaje                                                               47 / 83
+
+  1. Abre una orden Solicitado y pulsa Asignar a viaje.
+  2. Elige una opción:
+
+Tasación Inteligente VO · Manual de usuario · v1.0
+          Viaje existente: marca uno de la lista (viajes pendientes o en curso; los del mismo trayecto que la
+          orden llevan la marca «mismo trayecto»).
+          Nuevo viaje: indica Origen del viaje, Destino del viaje, Fecha del viaje, Transportista (solo los
+          activos) y, si quieres, la Capacidad (coches). El número de viaje (V-AAAA-NNNN) se pone al guardar.
+          Si el camión vuelve, marca Ida y vuelta (ver Viajes de ida y vuelta).
+
+  3. Pulsa Asignar. La orden pasa a Asignado, con el transportista y el día del viaje, y quien la pidió recibe un
+     aviso.
+
+Para pasar una orden a otro viaje, usa Cambiar de viaje.
+
+Importante · Los avisos en ámbar no impiden asignar: «El coche está en X y el viaje sale de Y (el camión
+tendrá que pasar a recogerlo).», «La orden va a X y el viaje, a Y.», «El viaje es para N coches y con este
+llevaría M.».
+
+Importante · Si la orden es la única de su viaje y la cambias de viaje o la cancelas, aparece «Es la única
+orden del viaje V-…: si la cambias, el viaje se anulará. ¿Seguro que quieres continuar?». Confirma con Sí,
+cambiar y anular el viaje o Sí, cancelar y anular el viaje.
+
+Viajes
+
+En la vista Viajes están los viajes Pendientes y en curso, Realizados y Anulados. Puedes buscar por número
+de viaje o por matrícula.
+
+Estado del  Qué significa
+viaje       Todavía no ha llegado su fecha.
+
+Pendiente
+
+Tasación Inteligente VO · Manual de usuario · v1.0  48 / 83
+Estado del  Qué significa
+viaje
+En curso    Ya es el día del viaje, o ha llegado algún coche.
+Realizado   Han llegado todos sus coches.
+Anulado     Se quedó sin órdenes y se anuló, o pasó su día sin ningún coche (por ejemplo, la vuelta de un viaje de ida
+            y vuelta que no se usó).
+
+Pulsa un viaje para ver su trayecto, fecha, transportista y coches. Desde ahí:
+
+     Hoja de carga PDF o Excel: la lista de coches del viaje (matrícula, marca y modelo, color, bastidor, origen
+     y destino) para el transportista.
+     Cambiar viaje (responsables): origen, destino, fecha, transportista o capacidad. Los cambios pasan a sus
+     órdenes pendientes, con una entrada en su historial y aviso a quien las pidió. Si ya ha llegado algún
+     coche, la fecha no se puede cambiar.
+     Recibir viaje: confirmar de una vez la llegada de varios coches (ver Confirmar la recepción).
+
+Tasación Inteligente VO · Manual de usuario · v1.0  49 / 83
+Viajes de ida y vuelta
+
+Cuando el camión lleva coches a un sitio y vuelve con otros, crea un viaje de ida y vuelta:
+
+  1. Al crear un Nuevo viaje, marca Ida y vuelta e indica la Fecha de vuelta (no puede ser anterior a la de
+     ida).
+
+  2. Al guardar se crean dos tramos con el mismo número: V-AAAA-NNNN-I (ida: origen → destino) y V-
+     AAAA-NNNN-V (vuelta: destino → origen), con el mismo transportista y la misma capacidad.
+
+  3. La orden que estás asignando va al tramo de su sentido: a la vuelta si va justo del destino al origen; si no,
+     a la ida. La ventana lo indica antes de guardar.
+
+Tasación Inteligente VO · Manual de usuario · v1.0  50 / 83
+Cada coche va en un solo tramo. Para meter otra orden en la vuelta, elige ese tramo en Viaje existente: en
+la lista aparecen los dos, como «Ida de ida y vuelta» y «Vuelta de ida y vuelta».
+Cada tramo funciona como un viaje: tiene su estado, su Hoja de carga y su Recibir viaje, y la recepción se
+activa desde la fecha de su tramo. En el detalle del viaje se indica de qué tramo se trata, con un enlace para
+abrir el otro.
+
+   Importante · Si con Cambiar viaje cambias el transportista o el trayecto de un tramo, el otro tramo y
+   sus órdenes cambian también (el trayecto, al revés). Las fechas son de cada tramo, pero la ida no puede
+   quedar después de la vuelta.
+
+   Ejemplo · Transportes Demo Norte lleva el lunes un coche de Toyota_Miranda a Toyota_Burgos y el
+   miércoles vuelve con otro. Pedro Logística crea el viaje V-2026-0010 de ida y vuelta: el primer coche va
+   en V-2026-0010-I y, al asignar la orden del segundo, elige V-2026-0010-V. Si nadie usa la vuelta, el día
+   siguiente a su fecha pasa a Anulados.
+
+Comentarios de entrega
+
+Con la orden Asignado, en Comentarios de entrega marca lo que viaja con el coche: Documentación,
+Llaves (cuántas), Ficha técnica, Otros, y un texto libre. Pulsa Añadir comentario.
+
+Tasación Inteligente VO · Manual de usuario · v1.0  51 / 83
+   Importante · Los comentarios no se editan ni se borran: si algo cambia, añade otro. Hay que escribir
+   algo o marcar al menos una casilla; con Otros, explica qué se entrega; las llaves van de 1 a 20.
+
+Confirmar la recepción
+
+  1. Abre la orden y pulsa Confirmar recepción.
+  2. Quién recibe: tú, u Otra persona (de la lista de usuarios, o escribe su nombre si no usa la aplicación).
+  3. Fecha y hora: por defecto, ahora.
+  4. Estado del coche: Kilómetros, Juegos de llaves y Libros de documentación (OK / KO) son
+
+     obligatorios. Las fotos del cuentakilómetros, de las llaves y de los libros, de momento, son opcionales: si
+     subes una que no querías, pulsa Quitar sobre ella.
+  5. Añade observaciones si las hay y confirma.
+La orden pasa a Recibido, la ubicación y los kilómetros del coche en Stock se actualizan y se avisa a quien lo
+pidió y al responsable.
+
+Tasación Inteligente VO · Manual de usuario · v1.0  52 / 83
+El botón Confirmar recepción solo se activa a partir del día del viaje. Antes, aparece desactivado con un
+aviso que explica la fecha prevista y qué hacer:
+
+Importante · Si el coche llega antes de lo previsto, un responsable logístico abre su viaje y adelanta la
+fecha con Cambiar viaje. La fecha de recepción no puede ser futura ni anterior al día de transporte.
+
+Tasación Inteligente VO · Manual de usuario · v1.0  53 / 83
+Para un viaje con varios coches, abre el viaje y pulsa Recibir viaje: indica una vez quién recibe y cuándo,
+marca los Coches que han llegado y rellena el estado de cada uno. Los que no marques se quedan
+pendientes. Si a un coche marcado le falta algún dato, se indica cuál (por ejemplo, «0006DMN: falta
+Kilómetros.»).
+
+   Ejemplo · Laura Comercial tiene un cliente interesado en el Aygo X 0006DMN, que está en
+   Toyota_Miranda. Crea una orden: motivo Venta, destino Toyota_Burgos. Pedro Logística recibe el aviso
+   y la asigna a un viaje nuevo de Toyota_Miranda a Toyota_Burgos, con Transportes Demo Norte, para
+   hoy. Mario Taller añade el comentario: documentación, 2 llaves y ficha técnica. Al llegar, Laura confirma
+   la recepción (kilómetros, 2 llaves, libros OK) y el Aygo aparece en Stock en Toyota_Burgos.
+
+Corregir una recepción
+
+Si al confirmar la recepción quedó algún dato mal (kilómetros, llaves, libros, fotos, quién recibió, fecha u
+observaciones):
+
+  1. Abre la orden Recibido y pulsa Corregir recepción. Pueden hacerlo quien confirmó la recepción, los
+     responsables logísticos y los Súper-Admin.
+
+  2. La ventana se abre con los datos actuales. Cambia lo que esté mal y escribe el Motivo de la corrección.
+  3. Pulsa Guardar corrección.
+Se aplican las mismas reglas que al recibir: kilómetros, llaves y libros obligatorios, y la fecha ni futura ni
+anterior al día de transporte. La orden sigue Recibido; si cambias los kilómetros, también se cambian en la
+ficha del coche. En el Historial queda qué cambió, quién y por qué.
+
+Tasación Inteligente VO · Manual de usuario · v1.0                                                           54 / 83
+   Importante · Si después de la recepción alguien cambió los kilómetros del coche en Stock, la corrección
+   no los toca: aparece «Los kilómetros del coche se han cambiado en Stock después de la recepción…» y
+   hay que corregirlos en la ficha del coche. Si no cambias nada, aparece «No has cambiado ningún dato
+   de la recepción.».
+
+Cancelar, editar y reabrir
+
+     Editar: motivo, destino y fecha límite. El coche y la fecha de solicitud no cambian.
+     Cancelar orden: siempre con un motivo («Indica el motivo de la cancelación.»). Pasa a Canceladas. Si era
+     la única orden de su viaje, el viaje se anula (pide confirmación).
+
+Tasación Inteligente VO · Manual de usuario · v1.0  55 / 83
+Reabrir (responsables, en Realizados): con un motivo. La orden vuelve a Asignado y el coche a su
+ubicación anterior. No se puede si el coche se ha movido después.
+
+Tasación Inteligente VO · Manual de usuario · v1.0                                                56 / 83
+Transportistas
+
+En Transportistas se dan de alta, se cambia el nombre y se activan o desactivan. No se borran: los inactivos
+no se ofrecen al crear o cambiar un viaje, pero siguen en las órdenes y viajes antiguos.
+
+Tasación Inteligente VO · Manual de usuario · v1.0  57 / 83
+Importante · «El nombre del transportista es obligatorio.» · «Ya existe el transportista «X».»
+
+Tasación Inteligente VO · Manual de usuario · v1.0                                              58 / 83
+Renting
+
+Cómo llegan las ofertas
+
+Las ofertas se cargan desde los ficheros que llegan por correo. Con permiso, se actualizan con Actualizar
+desde el correo o subiendo un fichero con Cargar fichero. Arriba ves las ofertas activas, las marcas, las
+combinaciones de cuota y las retiradas. Si la última carga tuvo un problema, la pantalla lo indica.
+
+Buscar una oferta
+
+  1. Escribe en Buscar la matrícula, marca, modelo, versión o color, o usa los filtros: marca, combustible,
+     kilómetros máximos y cuota máxima.
+
+  2. En Ver cuota de elige la duración y los kilómetros anuales que quiere el cliente: la cuota de cada tarjeta
+     se ajusta.
+
+  3. Ordenar por cuota, kilómetros, antigüedad o precio.
+
+4. Pulsa una oferta para ver el detalle: datos del coche, PVP, precio final con descuento y la tabla de cuotas
+   mensuales por duración y kilómetros anuales.
+
+Tasación Inteligente VO · Manual de usuario · v1.0  59 / 83
+Ejemplo · Un cliente quiere un Yaris Cross en renting a 48 meses y 15.000 km/año. Buscas «Yaris Cross»,
+abres la oferta y miras la fila de 48 meses y la columna de 15.000 km. Si la celda dice «Sin cuota para
+esta combinación», esa opción no está en la oferta.
+
+Tasación Inteligente VO · Manual de usuario · v1.0  60 / 83
+Pólizas: Seguros y Financiación
+
+Pólizas tiene dos pestañas: Seguros y Financiación. Por defecto solo las ven el rol Financiero y el Súper-
+Admin.
+
+Seguros: el resumen
+
+Arriba, tarjetas con el resumen: Activas, Asignadas, Sin asignar, Vencen en 30 días, Vencidas sin decidir y
+Prima activa. Al pulsar una tarjeta se filtra el listado.
+Debajo, el listado: sociedad, compañía, nº de póliza, coche asignado, prima, franquicia, inicio, fin y estado. Se
+puede ver Por compañía o Por coche, buscar y filtrar por sociedad, compañía y estado.
+
+Tasación Inteligente VO · Manual de usuario · v1.0  61 / 83
+Nueva póliza
+
+  1. Pulsa Nueva póliza.
+  2. Rellena Sociedad, Compañía, Nº de póliza, Prima (€), Franquicia (€), Fecha inicio, Fecha fin y, si
+
+     quieres, Observaciones.
+  3. Pulsa Guardar. La póliza queda Activa y sin asignar.
+
+Tasación Inteligente VO · Manual de usuario · v1.0                                                       62 / 83
+   Importante · Todos los campos con asterisco son obligatorios. La prima debe ser 0 o más, la fecha de
+   fin posterior a la de inicio, y no puede repetirse el mismo número de póliza en la misma compañía («Ya
+   existe la póliza N de COMPAÑÍA.»).
+
+Asignar, quitar, renovar y cancelar
+
+Abre una póliza para ver su detalle e historial:
+
+Tasación Inteligente VO · Manual de usuario · v1.0  63 / 83
+Acción        Qué pide                                         Qué pasa
+Asignar a un  Coche con Estado del coche = Uso, fecha desde y  La póliza cubre ese coche. En su ficha se ve
+coche         prima para ese coche.                            que tiene seguro.
+Quitar del    Fecha hasta y motivo.                            La póliza queda libre para otro coche.
+coche
+Renovar       Nuevo periodo.                                   Se crea la póliza nueva; la anterior queda
+                                                               Renovada.
+Cancelar      Fecha y motivo.                                  Queda Cancelada.
+
+Importante · «Solo se pueden asegurar coches con Estado del coche = Uso.» · «La póliza ya está
+asignada al coche X. Quítala antes de asignarla a otro.» · «El coche ya tiene la póliza N (COMPAÑÍA).» ·
+«La asignación no puede empezar antes del inicio de la póliza.» · «Solo se pueden renovar pólizas
+activas.».
+
+   Ejemplo · El Yaris Cross DEMO 0005DMN, en estado Uso, está cubierto por la póliza ZURICH DEMO-
+   0001. Si el coche se vende, Fernando Financiero pulsa Quitar del coche con la fecha de hoy y motivo
+   «Vendido», y después Asignar a un coche para el siguiente coche de cortesía.
+
+Financiación
+
+La pestaña Financiación lista las pólizas bancarias con las que se financia la compra de los coches: nombre,
+contrato, coche, importe financiado, inicio, fin, días y estado.
+
+Tasación Inteligente VO · Manual de usuario · v1.0                                                        64 / 83
+  Nueva póliza de financiación: coche, nombre de la póliza, contrato, factura, importe financiado, inicio,
+  fin y observaciones.
+  Editar o Cancelar (con fecha y motivo).
+  Traspasar: cierra la póliza en una fecha y crea la nueva para el mismo coche desde ese día.
+
+Importante · «Solo se pueden financiar coches comprados que no estén vendidos.» · «El importe
+financiado debe ser mayor que 0.» · «La nueva póliza no puede empezar antes del cierre de la anterior.».
+
+Tasación Inteligente VO · Manual de usuario · v1.0  65 / 83
+Informes
+
+Crear un informe
+
+  1. Elige la entidad (tasaciones, compras, stock…) y el periodo.
+  2. Pulsa Configurar Informe y marca las columnas que quieres ver. Todas / Ninguna marcan o desmarcan
+
+     todo.
+  3. Aplica los filtros que necesites.
+  4. Revisa el resultado en pantalla y pulsa Exportar para descargarlo a Excel.
+
+Tasación Inteligente VO · Manual de usuario · v1.0  66 / 83
+Indicadores
+
+Encima del listado puedes añadir indicadores con Configurar Indicadores: etiqueta, operación (recuento,
+suma, media, mínimo o máximo), campo, unidad y color.
+
+Guardar y compartir
+
+     Guardar Filtro Actual: guarda el informe con un nombre. Lo encontrarás en Mis Informes para cargarlo
+     con las mismas columnas, filtros e indicadores.
+     Compartir con usuarios concretos: lo verán en sus informes compartidos.
+     Eliminar borra un informe guardado tuyo.
+
+   Ejemplo · Informe mensual de tasaciones por tasador: entidad Tasaciones, periodo del 1 al 30 del mes,
+   columnas fecha, tasador, cliente, modelo, oferta final y estado; indicadores «Tasaciones» (recuento) y
+   «Oferta media» (media de la oferta final, en €). Se guarda como «Tasaciones mes» y se comparte con el
+   jefe de VO.
+
+   Importante · Por defecto, Informes lo ven Tasador, Financiero y Súper-Admin. El cliente invitado nunca
+   lo ve.
+
+Tasación Inteligente VO · Manual de usuario · v1.0  67 / 83
+Fotos Stock IA
+
+El Súper-Admin trabaja con las fotos de stock desde Configuración → Fotos de Stock. La pestaña Fotos
+Stock IA de la cabecera es para otros roles: solo aparece si el generador está activado en Ajustes Globales y
+el rol tiene el permiso Generar Fotos de Stock con IA (por defecto, ninguno lo tiene).
+
+   Importante · Con ese permiso se pueden crear lotes, pero editar, duplicar, ordenar o borrar lotes sigue
+   siendo solo del Súper-Admin.
+
+Los lotes
+
+Las fotos se agrupan en lotes por marca, modelo, año, versión y color. Cada lote tiene una portada
+(normalmente la diagonal delantera derecha) y el resto de vistas en orden.
+
+Crear un lote con IA
+
+  1. Pulsa Generar con IA → Nuevo modelo en Stock.
+  2. Sube las fotos del coche. La aplicación detecta el modelo y el color oficial.
+  3. Elige el estudio (Toyota Ocasión, Lexus Select o neutro), el tipo de cambio y el texto de la placa de
+
+     matrícula.
+  4. Inicia la generación (puedes Detener). Revisa cada foto y guarda el lote.
+
+Cambiar el color de un lote
+
+  1. Generar con IA → Cambiar color a un lote existente y elige el lote de origen.
+  2. Indica el nuevo color o sube una foto de ese color.
+  3. Deja marcada Conservar fotos de interior intactas y genera.
+
+Otras acciones
+
+Subir un lote con fotos propias, duplicar un lote, editar sus datos, añadir o sustituir fotos, cambiar el orden y
+eliminar fotos o lotes (pide confirmación).
+
+   Importante · Revisa siempre las fotos generadas antes de usarlas: la IA puede cambiar detalles del
+   coche. Desde la ficha de un coche, Seleccionar fotos de stock asigna un lote como fotos de exposición.
+
+Tasación Inteligente VO · Manual de usuario · v1.0  68 / 83
+Configuración
+
+Solo el Súper-Admin ve la pestaña Configuración. A la izquierda están las secciones.
+
+Usuarios y permisos
+
+     Gestión de Accesos: el botón Crear Nuevo Usuario abre una ventana para dar de alta a una persona
+     con su nombre de usuario, contraseña (mínimo 6 caracteres), email, teléfono, rol y delegación.
+     Usuarios registrados: buscar un usuario, cambiar su rol, marcar sus casillas (Ver datos financieros,
+     Resp. logística) o eliminarlo (pide confirmación).
+     Usuarios invitados: los clientes invitados y hasta cuándo tienen acceso.
+     Permisos por rol: elige el rol y activa o desactiva cada permiso. Cada permiso explica qué permite. Los
+     cambios se aplican al momento a todos los usuarios con ese rol.
+
+   Ejemplo · Para que los vendedores puedan registrar ventas: Permisos por rol → Vendedor → activa
+   Gestionar Reservas y Ventas en Stock. Si solo debe tenerlo una persona, cámbiale el rol en lugar de
+   dárselo a todos.
+
+   Importante · Al eliminar un usuario, pierde el acceso a la aplicación. Revisa bien a quién eliges.
+
+Roles personalizados
+
+Si ningún rol encaja con un puesto (por ejemplo, «Jefe de Ventas VO»), crea uno propio en Permisos por rol
+→ Crear rol personalizado:
+
+Tasación Inteligente VO · Manual de usuario · v1.0  69 / 83
+  1. Escribe el Nombre del rol y, si quieres, una descripción con sus responsabilidades.
+  2. Elige el Perfil base: el rol del que parte (cualquiera menos Súper-Admin e Invitado). Copia sus permisos
+
+     y, además, decide las reglas de seguridad que se le aplican (por ejemplo, si puede ver todas las
+     tasaciones).
+  3. Guarda y ajusta sus permisos como los de cualquier otro rol.
+
+Desde ese momento el rol aparece al crear o editar usuarios y como destinatario de las alertas.
+
+   Importante · Las reglas de seguridad de los datos siguen siendo las del perfil base, aunque actives más
+   permisos: elige el perfil más parecido al puesto. Un rol personalizado solo se puede eliminar cuando
+   ningún usuario lo tiene («Rol en uso»).
+
+Alertas de tasación
+
+En Alertas se configuran los avisos por email que salta la aplicación al crear o valorar una tasación. Vienen
+dos de serie: Vehículo con más de 150.000 km y Desviación de ±750 € frente a la IA, que avisan a
+Tasadores y Responsables.
+Para crear una, pulsa Nueva Alerta e indica:
+
+     Nombre de la alerta y una Descripción breve.
+     Tipo de control: Kilometraje del vehículo (km), Desviación oferta tasador vs IA (€), Importe de
+     oferta final (€) o Antigüedad del vehículo (años).
+     Condición (mayor que, menor que…) y el valor; en la desviación, el Sentido de desviación (por encima,
+     por debajo o ambos).
+     Roles destinatarios del email (también los personalizados) y, si hace falta, otros correos.
+     Un mensaje con las instrucciones para el equipo cuando salte.
+
+Tasación Inteligente VO · Manual de usuario · v1.0  70 / 83
+Cada alerta tiene un interruptor para activarla o pausarla y botones para enviar un correo de prueba,
+editarla o eliminarla. Si se borraron las de serie, Restaurar por defecto las recupera.
+
+   Ejemplo · Dirección quiere enterarse de las ofertas altas: crea la alerta «Oferta de más de 30.000 €», tipo
+   Importe de oferta final (€), Mayor que (>) 30000, destinatarios Responsable y Súper-Admin.
+
+Catálogos
+
+Las listas de todos los desplegables: sociedades, tipos de venta, entidades financieras, orígenes, estados del
+coche, ubicaciones, concesionarios, estados de la venta, tipos de IVA, tipos de VO, compañías de seguros…
+Si falta una opción en un desplegable, se añade aquí.
+
+Tasación Inteligente VO · Manual de usuario · v1.0  71 / 83
+Ajustes globales y otras secciones
+
+Sección           Para qué sirve
+Ajustes Globales
+                  Activar módulos (maquetación con IA, generador de fotos de stock), fotos obligatorias de las
+                  tasaciones y garantía calculada.
+
+Tasación Inteligente VO · Manual de usuario · v1.0                                                              72 / 83
+Sección         Para qué sirve
+Alertas         Avisos por email al tasar (ver Alertas de tasación).
+Fotos de Stock  Lotes de fotos de estudio (ver Fotos Stock IA).
+Prompts         Textos que usa la IA y plantillas de argumentos y correos.
+Integraciones   Sincronización de stock y renting, y conexión con el CRM.
+Histórico de    Envíos al CRM.
+Leads
+Importar Datos  Cargas masivas desde CSV o Excel.
+Logs & Alertas  Errores de la aplicación para revisar incidencias.
+
+Tasación Inteligente VO · Manual de usuario · v1.0                          73 / 83
+Ejemplos completos de principio a fin
+
+De la tasación a la venta
+
+  1. Tasar · Laura Comercial crea una Retoma del Corolla Touring de Lucía Ficticia Martín, con las fotos y los
+     datos que rellena la IA. → Crear una tasación
+
+  2. Valorar · Tomás Tasador recibe el aviso, usa Recomendar Precio con IA como referencia y pone una
+     oferta final de 17.500 €. → Valorar
+
+  3. Comprar · La clienta acepta. Tomás activa Vehículo Comprado: el coche 0001DMN aparece en Compras
+     y Stock. → Comprar el coche
+
+  4. Recibir · El coche llega a Salamanca. Mario Taller completa la recepción con kilómetros, llaves y libros. →
+     Recibir un coche
+
+  5. Preparar · Se ponen el PVP, las fotos de exposición y se marca Visible en portales. → Preparar el coche
+  6. Trasladar · Un cliente de Burgos lo quiere ver: se pide un traslado a Toyota_Burgos y se confirma su
+
+     llegada. → Logística
+  7. Vender · Se reserva y se registra la venta. El coche sale de Stock y queda vendido en Compras. →
+
+     Registrar la venta
+
+Traslado de un coche entre concesionarios
+
+  1. Laura Comercial pide el traslado del Aygo X 0006DMN de Toyota_Miranda a Toyota_Burgos, motivo
+     Venta, con fecha límite mañana.
+
+  2. Pedro Logística (responsable logístico) recibe el aviso en la campana y la asigna a un Nuevo viaje de
+     Toyota_Miranda a Toyota_Burgos con Transportes Demo Norte para hoy. A Laura le llega el aviso.
+
+  3. En la campa, Mario Taller añade un comentario de entrega: documentación, 2 llaves y ficha técnica.
+  4. Pedro descarga la Hoja de carga PDF del viaje y se la pasa al transportista.
+  5. Cuando llega, Laura pulsa Confirmar recepción e indica kilómetros, llaves y libros. La orden pasa a
+
+     Recibido y el coche aparece en Stock en Toyota_Burgos.
+
+Asegurar un coche de cortesía
+
+  1. El Yaris Cross 0005DMN se usa como coche DEMO: su Estado del coche es Uso.
+  2. Fernando Financiero crea la póliza ZURICH DEMO-0001 con Nueva póliza.
+  3. Pulsa Asignar a un coche, elige 0005DMN, la fecha desde y la prima de ese coche.
+  4. Cuando el coche deje de usarse, pulsa Quitar del coche con fecha y motivo; la póliza queda libre para
+
+     otro.
+
+El cliente tasa su coche desde casa
+
+  1. Laura Comercial pulsa Invitar Usuarios y escribe el correo de Carlos Cliente, con acceso hasta final de
+     mes.
+
+  2. Carlos recibe el correo, entra en la aplicación y pulsa + para crear la tasación (siempre Retoma).
+  3. Hace todas las fotos que pide la aplicación; la IA rellena los datos de la ficha técnica y del
+
+     cuentakilómetros.
+  4. Completa sus datos y los de su coche, revisa el paso Estado y finaliza.
+
+Tasación Inteligente VO · Manual de usuario · v1.0  74 / 83
+5. La tasación llega al equipo como cualquier otra. Carlos solo ve sus tasaciones y nunca ve precios.
+
+Tasación Inteligente VO · Manual de usuario · v1.0                                                     75 / 83
+Restricciones y mensajes de error
+
+Acceso
+
+Mensaje                                                 Qué pasa                                           Qué hacer
+«Tu usuario no está registrado en el sistema o ha sido  No tienes alta en la aplicación.
+eliminado por un administrador.»                                                                           Pide el alta a un Súper-
+«Tu invitación de acceso ha expirado…»                  Tu acceso de cliente ha caducado.                  Admin.
+
+«Por favor, introduce tu correo electrónico para        Has pulsado «¿Has olvidado tu                      Contacta con tu asesor
+recuperar la contraseña.»                               contraseña?» sin escribir el email.                para renovarla.
+
+«Demasiadas solicitudes de restablecimiento.            Has pedido muchos correos seguidos.                Escribe el email y vuelve
+Inténtalo en unos minutos.»                                                                                a pulsar.
+
+                                                                                                           Espera unos minutos.
+
+Tasaciones                                          Qué pasa                                               Qué hacer
+                                                    Falta la matrícula, el bastidor u otro dato            Completa lo que dice la
+ Mensaje                                            obligatorio (o, en retomas, fotos mínimas o la         lista.
+ «Campos Obligatorios Faltantes»                    segunda llave).
+                                                    Faltan fotos obligatorias para continuar o guardar.    Sube las fotos indicadas.
+ «Fotos Obligatorias Faltantes»                     Esa matrícula o bastidor ya tiene una tasación.        Consulta la anterior y
+ «Vehículo ya tasado previamente»                                                                          decide.
+                                                    Ya hay un coche con esa matrícula en Stock.            Revisa el duplicado con
+ «Matrícula ya existente»                                                                                  un Súper-Admin.
+                                                    Tu rol no puede marcarla como comprada.                Pídeselo a un tasador o
+ «Solo personal autorizado puede                                                                           responsable.
+ convertir una tasación en vehículo de
+ Stock»                                             Muchas consultas seguidas.                             Espera unos minutos.
+ «Demasiadas consultas a CARFAX.
+ Inténtalo en unos minutos.»                        La Oferta Final es distinta de la Oferta Inicial y no  Elige el Responsable
+ «Responsable obligatorio»                          se ha indicado quién lo autorizó.                      junto a las ofertas.
+
+Stock                              Qué pasa                                                                Qué hacer
+                                   La recepción no tiene todos los datos o fotos.                          Complétalos, o guarda y
+ Mensaje                                                                                                   sigue después.
+ «Falta: …»                                                                                                Pide la corrección a un
+                                                                                                           Súper-Admin.
+«Esta recepción ya está            La recepción ya se cerró.
+completada. Solo un                Tu rol no puede (cliente invitado).                                     —
+administrador puede corregirla.»
+
+«No tienes permiso para registrar
+recepciones.»
+
+Tasación Inteligente VO · Manual de usuario · v1.0                                                                               76 / 83
+Mensaje                              Qué pasa                                                  Qué hacer
+                                                                                               Pídeselo a quien tenga el
+«Permisos insuficientes: se          No puedes reservar ni vender.                             permiso.
+requiere el permiso 'Gestionar
+Reservas y Ventas en Stock'»                                                                   Marca la casilla o cambia
+                                                                                               el estado.
+«El Estado de la Venta es            El estado y la casilla no coinciden.
+«Reservado» pero la casilla                                                                    Sube fotos de exposición.
+«Reserva de Coche» no está
+marcada.»                                                                                      Reintenta, pon esas fotos
+                                                                                               «Sin IA» o exclúyelas, y
+«Sube fotos de exposición para       Sin fotos no se publica.                                  vuelve a aplicar.
+poder ponerlo Visible.»
+
+«Atención: En N fotografía(s) no     Al aplicar fotos de stock pasándolas por IA (Seleccionar
+se ha podido sustituir la matrícula  fotos de stock), alguna foto seguía con una matrícula o
+tras 3 intentos…»                    un portaplacas incorrecto. No se ha guardado ninguna,
+                                     para no publicarlas mal.
+
+Logística
+
+Mensaje                                                                      Qué hacer
+«La fecha límite es obligatoria.» / «…no puede ser anterior a hoy.»          Pon una fecha de hoy en adelante.
+«Elige la ubicación destino.» / «La ubicación destino es la ubicación        Elige otro destino.
+actual del coche.»
+«La matrícula X está repetida en Stock…»                                     Corrige el duplicado antes de pedir el traslado.
+«El coche ya no está en Stock.»                                              El coche se vendió o salió de Stock.
+«Solo un responsable logístico o un Súper-Admin puede asignar                Pídeselo a un responsable logístico.
+transportista y día.» / «…puede cambiar un viaje.»
+«Indica el origen del viaje.» / «Indica el destino del viaje.» / «Indica la  Completa los datos del nuevo viaje.
+fecha del viaje.» / «Elige el transportista.»
+«El origen y el destino del viaje no pueden ser el mismo.»                   Corrige el trayecto.
+«La capacidad tiene que ser un número entre 1 y 99.»                         Corrige la capacidad o déjala vacía.
+«El viaje V-… está anulado: elige otro o crea uno nuevo.» (o                 Elige otro viaje o crea uno nuevo.
+realizado)
+«Ya han llegado coches de este viaje: no se puede cambiar la fecha.»         Cambia solo el transportista, o pasa las órdenes
+                                                                             pendientes a otro viaje.
+«Es la única orden del viaje V-…: si la cambias / cancelas, el viaje se      Confirma si quieres anular el viaje.
+anulará.»
+«Ese transportista está desactivado.»                                        Elige otro o pide que lo activen.
+«La orden ya tiene transporte asignado: solo la puede cancelar un            Pídeselo a un responsable.
+responsable logístico o un Súper-Admin.»
+«Escribe un comentario o marca lo que se entrega.» / «Indica                 Completa el comentario.
+cuántas llaves (de 1 a 20).»
+«La fecha de recepción no puede ser futura.» / «…no puede ser                Corrige la fecha o pide que adelanten la fecha del
+anterior al día de transporte.»                                              viaje.
+«La recepción se podrá confirmar a partir del día de transporte              Espera a ese día, o pide a un responsable que
+(dd/mm/aaaa).»                                                               adelante la fecha del viaje.
+
+Tasación Inteligente VO · Manual de usuario · v1.0                                             77 / 83
+Mensaje                                                              Qué hacer
+«Falta: Kilómetros, Juegos de llaves, Libros de documentación (OK /  Completa el estado del coche.
+KO).»
+«No se ha podido leer: Foto …. Vuelve a subirla.»                    La foto subida no es válida. Vuelve a subirla o pulsa
+                                                                     Quitar.
+«Indica el motivo de la corrección.» / «No has cambiado ningún dato  Al corregir una recepción, escribe el motivo y
+de la recepción.»                                                    cambia algún dato.
+«Los kilómetros del coche se han cambiado en Stock después de la     Corrige los kilómetros en la ficha del coche.
+recepción…»
+«Indica la fecha de vuelta.» / «La fecha de vuelta no puede ser      Completa o corrige la fecha de vuelta del viaje de
+anterior a la de ida.»                                               ida y vuelta.
+«La ida no puede ser después de la vuelta…» / «La vuelta no puede    Al cambiar la fecha de un tramo, respeta la del otro
+ser antes que la ida…»                                               (o cambia antes la del otro tramo).
+«Marca al menos un coche que haya llegado.»                          Al recibir un viaje, marca los coches que han
+                                                                     llegado.
+«La orden todavía no tiene transporte asignado: no se puede          Espera a que se asigne.
+confirmar la recepción.»
+«Solo se reabren órdenes recibidas.» / «El coche ya no está en       No se puede reabrir: el coche se movió después.
+DESTINO…»
+
+Pólizas                                                                       Qué hacer
+                                                                              Cambia el estado del coche o elige otro.
+ Mensaje                                                                      Quítala primero.
+ «Solo se pueden asegurar coches con Estado del coche = Uso.»                 Revisa el número.
+ «La póliza ya está asignada al coche X. Quítala antes de asignarla a otro.»  Corrige las fechas.
+ «Ya existe la póliza N de COMPAÑÍA.»                                         Elige un coche en stock.
+ «La fecha de fin debe ser posterior a la de inicio.»
+ «Solo se pueden financiar coches comprados que no estén vendidos.»
+
+Tasación Inteligente VO · Manual de usuario · v1.0                            78 / 83
+Funciones con IA
+
+La IA ayuda a rellenar datos y propone valores, pero la última palabra es siempre tuya: revisa todo lo que
+rellena.
+
+Qué hace la IA
+
+Función             Cuándo actúa                     Qué hace                           Qué revisar
+Lectura de                                           Rellena matrícula, bastidor,       Matrícula y bastidor, siempre.
+documentación       Al subir la Ficha Técnica        marca y modelo, fecha de
+                    (delante y detrás) o el Permiso  matriculación y especificaciones.  La versión.
+Lectura del código  de Circulación                   Rellena el código KATASHIKO y
+del modelo                                           datos de versión.                  Que no haya leído el parcial.
+                    Al subir la Foto Toshiko
+Lectura de          (etiqueta del código del         Rellena los kilómetros.            Que cada foto esté en su sitio.
+kilómetros          modelo)
+Colocación de                                                                           Todo el paso Estado: puede
+fotos               Al subir el Cuentakilómetros                                        marcar daños que no hay o
+Análisis de daños                                                                       pasar otros por alto. Si falla,
+                    Con Subida inteligente           Pone cada foto en su hueco.        sigues sin rellenar.
+Precio                                                                                  Es una referencia: la oferta la
+recomendado         Al pulsar Siguiente en la        Marca la lista de comprobación,    decide el tasador.
+                    tasación                         los daños del dibujo y escribe
+Fotos de stock                                       observaciones.                     Cada foto, antes de usarla.
+
+                    Recomendar Precio con IA en      Busca anuncios parecidos y
+                    la ficha                         propone mínimo, medio,
+                                                     máximo y oferta.
+                    Fotos Stock IA
+                                                     Genera lotes de estudio o
+                                                     cambia el color.
+
+Cómo hacer buenas fotos
+
+     Luz de día o buena iluminación; evita el sol directo sobre la chapa y los reflejos en los documentos.
+     Documentos: ficha técnica y permiso enteros, planos y enfocados. Si la IA no lee bien, repite la foto.
+     Cuentakilómetros con el contacto puesto y la cifra total visible.
+     Para las vistas exteriores, aléjate lo suficiente para que el coche entre entero, y sigue el orden de los
+     huecos.
+     Fotografía de cerca cada daño que veas: ayuda al tasador.
+
+   Importante · Las fotos se reducen automáticamente antes de subirse. Un coche admite hasta 100 fotos
+   de tasación y 150 de exposición.
+
+Tasación Inteligente VO · Manual de usuario · v1.0                                      79 / 83
+Preguntas frecuentes
+
+No veo una pestaña o un botón
+
+Tu rol no tiene ese permiso. Un Súper-Admin lo revisa en Configuración → Usuarios & Permisos. Ver Roles.
+
+Falta una opción en un desplegable
+
+Ubicaciones, sociedades, compañías… se añaden en Configuración → Catálogos. Pídeselo a un Súper-
+Admin.
+
+No puedo pasar al siguiente paso de la tasación
+
+Revisa la matrícula, el bastidor, la marca y modelo, el acabado y los kilómetros; en las retomas, también las
+fotos obligatorias y la segunda llave. El aviso dice exactamente qué falta.
+
+La IA no ha rellenado bien los datos
+
+Repite la foto del documento con buena luz y sin reflejos, o corrige los datos a mano. Ver Cómo hacer
+buenas fotos.
+
+Un coche no aparece en Stock
+
+Puede estar vendido (búscalo en Compras), ser de Ayvens (elige Incluir Ayvens) o no estar marcado como
+comprado en su tasación.
+
+La ubicación de un coche no es la correcta
+
+Si se trasladó con Logística, comprueba que la orden tiene la recepción confirmada. Si no, corrígela en la
+ficha (si tu rol puede editar ubicación y destino).
+
+No puedo pedir el traslado de un coche
+
+El coche ya tiene una orden pendiente, tiene la matrícula repetida en Stock, es de Ayvens o está vendido. La
+lista de Nueva orden indica el motivo.
+
+No me llegan avisos
+
+Solo recibes los avisos que te corresponden y nunca los de lo que haces tú. Si llevas mucho tiempo con la
+página abierta, recárgala.
+
+No veo costes ni margen
+
+Hace falta la casilla Ver datos financieros en tu usuario. Pídesela a un Súper-Admin si la necesitas.
+
+He cerrado una ficha sin guardar
+
+Si había cambios, la aplicación te preguntó antes de cerrar. Si los descartaste, tendrás que repetirlos.
+
+Tasación Inteligente VO · Manual de usuario · v1.0  80 / 83
+Glosario
+
+Términos
+
+Término              Significado
+Ayvens               Empresa de renting. El grupo vende coches por su cuenta: se ven en Stock con Incluir Ayvens.
+Bastidor (VIN)       Número de identificación del coche, de 17 caracteres.
+Campa                Recinto donde se guardan y preparan los coches.
+CARFAX               Informe con el historial del coche (kilómetros, siniestros).
+Compra Externa       Coche comprado sin tasación previa (por ejemplo, en una subasta).
+Coste final          Precio de compra + reacondicionamiento + gastos + IVA. Lo calcula la aplicación.
+DEMO                 Coche usado como demostración o cortesía.
+Estado del coche     Situación física: Nueva Entrada, Pendiente Preparación, Reacondicionamiento, Uso, Venta…
+Estado de la venta   En venta, Pendiente, Reservado o Vendido.
+Fotos de exposición  Fotos reales del coche para publicar en portales.
+Fotos de stock       Fotos de estudio del mismo modelo y color, de un lote.
+KATASHIKO            Código del modelo que aparece en la etiqueta del coche («Foto Toshiko»).
+Margen               PVP contado menos coste final.
+Hoja de carga        Lista de los coches de un viaje (PDF o Excel) para el transportista.
+Orden de transporte  Petición de trasladar un coche a otra ubicación (Logística).
+Percha               Cartel con precio y datos que se cuelga en el coche.
+Portales             Webs de anuncios donde se publican los coches.
+PVP contado /        Precio de venta al contado / con financiación (con descuento).
+financiado
+REBU                 Régimen especial de bienes usados: no se suma IVA al coste.
+Recepción            Registro de la llegada de un coche: kilómetros, llaves, libros y ubicación.
+Responsable          Usuario con la casilla Resp. logística: mete las órdenes en viajes y gestiona transportistas.
+logístico
+Retoma               Tasación de un coche que el cliente entrega como parte de pago.
+Ubicación            Lugar donde está el coche (concesionario, campa, taller).
+Tramo                Cada una de las dos partes de un viaje de ida y vuelta: la ida (V-AAAA-NNNN-I) y la vuelta (V-
+                     AAAA-NNNN-V). Cada coche va en un solo tramo.
+Viaje                Camión con origen, destino, fecha y transportista que lleva uno o varios coches (Logística). Se
+                     numera V-AAAA-NNNN.
+
+Tasación Inteligente VO · Manual de usuario · v1.0                                                                    81 / 83
+Soporte
+
+A quién acudir
+
+Si algo no funciona o tienes una duda que este manual no resuelve, escribe a oscarti2@gmail.com.
+
+Antes de escribir
+
+Para que te ayuden más rápido, ten a mano:
+     Qué estabas haciendo y en qué pantalla.
+     El mensaje exacto que ha aparecido (mejor una captura de pantalla).
+     La matrícula del coche o la orden afectada.
+     Si te pasa en otro dispositivo o navegador.
+
+Para dudas de permisos (no ves una pestaña o un botón), consulta a un Súper-Admin de tu empresa.
+
+Tasación Inteligente VO · Manual de usuario · v1.0                                                82 / 83
+Historial de cambios
+
+1.1 · 18/12/2026
+
+     Logística: viajes de ida y vuelta, corregir una recepción y botón Quitar en las fotos de la recepción.
+     Tasaciones: Oferta Inicial, Oferta Final y Responsable, y avisos por email de las alertas de tasación.
+     Configuración: alertas de tasación, roles personalizados y ventana Crear Nuevo Usuario.
+     Errores frecuentes: mensajes nuevos de Tasaciones, Stock y Logística.
+
+1.0 · 14/12/2026
+
+     Primera versión del manual: todos los módulos, incluido Logística (órdenes de transporte, viajes, hoja de
+     carga, recepción y avisos).
+
+Tasación Inteligente VO · Manual de usuario · v1.0  83 / 83
+

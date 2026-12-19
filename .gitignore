@@ -14,3 +14,9 @@ firebase-service-account*.json
 assets/uploads/*
 !assets/uploads/.keep
 
+
+# Contraseñas de los usuarios de prueba del manual (scripts/manual/seed-demo.ts)
+scripts/manual/.demo-credenciales.json
+
+# Caché local de Firebase Hosting
+.firebase/

@@ -82,7 +82,7 @@ export default function NuevaOrdenModal({ nombreUsuario, responsable = false, on
   };
 
   return (
-    <ModalLogistica titulo="Nueva orden de transporte" subtitulo={`Solicitante: ${nombreUsuario || '—'} · la fecha se pone al guardar`} icono={<Truck size={20} />} onClose={onClose}>
+    <ModalLogistica ayuda="logistica-nueva-orden" titulo="Nueva orden de transporte" subtitulo={`Solicitante: ${nombreUsuario || '—'} · la fecha se pone al guardar`} icono={<Truck size={20} />} onClose={onClose}>
       <form onSubmit={enviar}>
         <ErrorCaja error={error} />
         <Etiqueta icono={Car}>Coche *</Etiqueta>
