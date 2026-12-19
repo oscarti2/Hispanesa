@@ -78,9 +78,12 @@ $envVars = $envVars -join ','
 
 # Secretos guardados en Secret Manager (scripts/hispanesa/guardar-secreto.ps1): solo los que existan.
 $SECRETOS = @('GEMINI_API_KEY', 'ALD_FEED_URL', 'GMAIL_CLIENT_ID', 'GMAIL_CLIENT_SECRET', 'GMAIL_REFRESH_TOKEN', 'SERPER_API_KEY', 'CARFAX_CLIENT_ID', 'CARFAX_CLIENT_SECRET', 'JATO_API_USER', 'JATO_API_PASSWORD')
-$existentes = @(gcloud secrets list --project $PROYECTO --format 'value(name)' 2>$null)
-$secretos = @($SECRETOS | Where-Object { $existentes -contains $_ } | ForEach-Object { "$_=$($_):latest" })
-$nombresSecretos = @($SECRETOS | Where-Object { $existentes -contains $_ })
+$nombresSecretos = @()
+foreach ($s in $SECRETOS) {
+  gcloud secrets describe $s --project $PROYECTO --format 'value(name)' *> $null
+  if ($LASTEXITCODE -eq 0) { $nombresSecretos += $s }
+}
+$secretos = @($nombresSecretos | ForEach-Object { "$_=$($_):latest" })
 if ($nombresSecretos.Count) { Write-Host ("    Secretos que usara el servidor: " + ($nombresSecretos -join ", ")) } else { Write-Host "    Secretos que usara el servidor: (ninguno)" }
 
 $argsDeploy = @(
