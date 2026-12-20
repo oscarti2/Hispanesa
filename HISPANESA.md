@@ -98,3 +98,19 @@ El script copia las 41 colecciones a `hispanesabd`, copia las fotos del bucket d
 - **Los accesos (contraseñas) no se copian**: Firebase Auth va aparte. Los usuarios de producción
   aparecen en los datos pero no pueden iniciar sesión hasta crearles acceso.
 - La exportación de producción se guardó en `gs://baffer-fs-export-ew2` (se puede borrar).
+
+### Sincronización semanal (a mano por ahora)
+Lanzador único que carga el entorno, ejecuta la réplica y guarda un registro con fecha en
+`tools/hispanesa-config/logs/` (conserva los 12 últimos). No necesita tener el entorno cargado antes.
+
+```powershell
+# Comprobar que todo está listo sin copiar nada:
+powershell -ExecutionPolicy Bypass -File "C:\Oscar\Coches\Aplicación\tools\hispanesa-sincronizacion-semanal.ps1" -SoloComprobar
+# Sincronizar (datos + fotos + admin):
+powershell -ExecutionPolicy Bypass -File "C:\Oscar\Coches\Aplicación\tools\hispanesa-sincronizacion-semanal.ps1"
+```
+
+Para automatizarla más adelante hay dos vías: una **tarea del Programador de tareas de Windows**
+que ejecute ese mismo comando una vez por semana (requiere el equipo encendido a esa hora), o un
+**trabajo programado en GCP** (corre aunque el PC esté apagado, pero exige dar a la cuenta de
+servicio de Hispanesa acceso de lectura a producción). De momento se lanza a mano.
