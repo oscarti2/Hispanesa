@@ -82,6 +82,12 @@ Por qué no se usa la importación nativa de Firestore: **aplica el límite de 1
 indexado aunque el campo esté exento**, y las tasaciones tienen textos y fotos embebidas largos.
 La copia se hace con el Admin SDK (como escribe la propia aplicación), que sí respeta las exenciones.
 
+Sobre la indexación (importante): producción tiene la indexación automática desactivada
+globalmente, pero `hispanesabd` (base nueva) **no permite** desactivarla globalmente, así que la
+tiene activada. Por eso `-Exenciones` exime **solo los campos grandes concretos** (lista en el
+script) y NO colecciones enteras: eximir una colección entera desactivaría sus índices y rompería
+las consultas que los necesitan (Logística, errores, etc.).
+
 ```powershell
 . C:\Oscar\Coches\Aplicación\tools\hispanesa-entorno.ps1
 # Primera vez (o si producción añade colecciones nuevas): incluye -Exenciones
@@ -97,7 +103,7 @@ El script copia las 41 colecciones a `hispanesabd`, copia las fotos del bucket d
   --database hispanesabd --force`.
 - **Los accesos (contraseñas) no se copian**: Firebase Auth va aparte. Los usuarios de producción
   aparecen en los datos pero no pueden iniciar sesión hasta crearles acceso.
-- La exportación de producción se guardó en `gs://baffer-fs-export-ew2` (se puede borrar).
+- Los cubos temporales de exportación/importación ya se borraron tras la primera réplica.
 
 ### Sincronización semanal (a mano por ahora)
 Lanzador único que carga el entorno, ejecuta la réplica y guarda un registro con fecha en

@@ -4,10 +4,11 @@
 # del responsable de los datos. El envío de correos está desactivado en Hispanesa.
 #
 # Qué hace:
-#   1. (opcional -Exenciones) Desactiva la indexación automática en hispanesabd para cada
-#      colección de producción. La importación nativa de Google aplica el límite de 1500 bytes
-#      aunque el campo esté exento, por eso NO se usa; se copia con el SDK, que sí la respeta.
-#      Solo hace falta la primera vez o si producción añade colecciones nuevas.
+#   1. (opcional -Exenciones) Exime de la indexación SOLO los campos grandes (>1500 bytes) en
+#      hispanesabd, dejando la indexación general activada para que las consultas funcionen.
+#      La importación nativa de Google aplica el límite de 1500 bytes aunque el campo esté
+#      exento, por eso NO se usa; se copia con el SDK, que sí respeta las exenciones.
+#      Solo hace falta la primera vez; es idempotente, se puede repetir sin problema.
 #   2. Copia todas las colecciones de producción (baffer-main) a hispanesabd con el Admin SDK.
 #      Sobrescribe los documentos; no borra los que ya no estén en producción.
 #   3. Copia las fotos del bucket de producción al de Hispanesa (rsync, sin borrar extras).
@@ -32,14 +33,28 @@ if ($env:CLOUDSDK_CONFIG -notmatch 'hispanesa-config') { Write-Host '[CANDADO] C
 $env:GOOGLE_APPLICATION_CREDENTIALS = "$env:CLOUDSDK_CONFIG\application_default_credentials.json"
 
 if ($Exenciones) {
-  Write-Host '==> Desactivando indexación automática en hispanesabd (como producción)'
-  $cols = @(node "$PSScriptRoot\prod-colecciones.cjs" 2>$null | Where-Object { $_ -and $_ -notmatch '\s' })
+  # IMPORTANTE: hispanesabd NO permite desactivar la indexación globalmente (como sí hace
+  # producción), así que la indexación automática queda ACTIVADA y solo se eximen los campos
+  # grandes concretos (>1500 bytes). Eximir colecciones enteras rompería las consultas que
+  # necesitan índice (Logística, errores, etc.). Idempotente: se puede repetir sin efectos.
+  Write-Host '==> Eximiendo solo los campos grandes (la indexación general sigue activa)'
+  $camposGrandes = @(
+    @{ g = 'appraisals'; f = 'checklist.observations' },
+    @{ g = 'appraisals'; f = 'market_recommendation.reasoning' },
+    @{ g = 'appraisals'; f = 'photos.url' },
+    @{ g = 'appraisals'; f = 'vehicle_history.changes.checklist.new.observations' },
+    @{ g = 'appraisals'; f = 'vehicle_history.changes.checklist.old.observations' },
+    @{ g = 'appraisals'; f = 'vehicle_history.snapshot.checklist.observations' },
+    @{ g = 'vehicles';   f = 'photos.url' },
+    @{ g = 'settings';   f = 'revisionPrompt' }
+  )
   $token = gcloud auth print-access-token 2>$null
-  foreach ($g in $cols) {
-    $uri = "https://firestore.googleapis.com/v1/projects/hispanesa/databases/hispanesabd/collectionGroups/$g/fields/%2A`?updateMask=indexConfig"
-    try { Invoke-RestMethod -Method Patch -Uri $uri -Headers @{ Authorization = "Bearer $token" } -ContentType 'application/json' -Body '{"indexConfig":{"indexes":[]}}' | Out-Null } catch {}
+  foreach ($c in $camposGrandes) {
+    $campoId = [uri]::EscapeDataString($c.f)
+    $uri = "https://firestore.googleapis.com/v1/projects/hispanesa/databases/hispanesabd/collectionGroups/$($c.g)/fields/$campoId`?updateMask=indexConfig"
+    try { Invoke-RestMethod -Method Patch -Uri $uri -Headers @{ Authorization = "Bearer $token" } -ContentType 'application/json' -Body '{"indexConfig":{"indexes":[]}}' | Out-Null; Write-Host "    exento: $($c.g).$($c.f)" } catch { Write-Host "    (ya exento o error) $($c.g).$($c.f)" }
   }
-  Write-Host "    Exención aplicada a $($cols.Count) colecciones. Esperando a que se apliquen..."
+  Write-Host '    Esperando a que se apliquen las exenciones...'
   for ($i = 0; $i -lt 30; $i++) {
     $pend = (gcloud firestore operations list --database hispanesabd --project hispanesa --format json 2>$null | ConvertFrom-Json | Where-Object { -not $_.done } | Measure-Object).Count
     if ($pend -eq 0) { break }
