@@ -72,3 +72,29 @@ npx tsx scripts/hispanesa/crear-superadmin.ts --email=correo@dominio  # crea o p
 ```
 Los secretos guardados se conectan al servidor en el siguiente despliegue.
 La URL del feed de Ayvens se configura desde la aplicación (se guarda en `settings/ald_config`).
+
+## Replicar los datos de producción (entorno B como copia)
+Hispanesa puede alinearse con los datos reales de producción. **Trata datos personales de
+clientes**: hazlo solo con el visto bueno del responsable de los datos. En Hispanesa el envío
+de correos está desactivado, así que la réplica no genera avisos a clientes.
+
+Por qué no se usa la importación nativa de Firestore: **aplica el límite de 1500 bytes por campo
+indexado aunque el campo esté exento**, y las tasaciones tienen textos y fotos embebidas largos.
+La copia se hace con el Admin SDK (como escribe la propia aplicación), que sí respeta las exenciones.
+
+```powershell
+. C:\Oscar\Coches\Aplicación\tools\hispanesa-entorno.ps1
+# Primera vez (o si producción añade colecciones nuevas): incluye -Exenciones
+.\scripts\hispanesa\sincronizar-con-produccion.ps1 -Admin tu-correo@dominio -Exenciones
+# Actualizaciones posteriores:
+.\scripts\hispanesa\sincronizar-con-produccion.ps1 -Admin tu-correo@dominio
+```
+
+El script copia las 41 colecciones a `hispanesabd`, copia las fotos del bucket de producción
+(~4,75 GB) y restaura tu usuario administrador. Notas:
+- **Sobrescribe**, no borra: un documento borrado en producción no desaparece en Hispanesa. Para
+  una réplica idéntica desde cero, vaciar antes con `firebase firestore:delete --all-collections
+  --database hispanesabd --force`.
+- **Los accesos (contraseñas) no se copian**: Firebase Auth va aparte. Los usuarios de producción
+  aparecen en los datos pero no pueden iniciar sesión hasta crearles acceso.
+- La exportación de producción se guardó en `gs://baffer-fs-export-ew2` (se puede borrar).

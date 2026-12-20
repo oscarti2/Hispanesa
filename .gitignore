@@ -20,3 +20,6 @@ scripts/manual/.demo-credenciales.json
 
 # Caché local de Firebase Hosting
 .firebase/
+
+# Hoja de referencia privada (no se sube)
+docs/Referencia-entorno-Hispanesa.pdf
